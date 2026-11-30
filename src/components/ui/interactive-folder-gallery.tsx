@@ -46,13 +46,14 @@ export function InteractiveFolderGallery({
     return () => observer.disconnect();
   }, []);
 
+  const showEbookGrid = isFolderOpen && photos.length > 0 && Boolean(onPhotoSelect);
   const openSpacing = Math.min(130, Math.max(8, (galleryWidth - 236) / Math.max(1, photos.length - 1)));
 
   return (
     <div ref={galleryRef} className={`w-full py-12 relative ${className || ""}`}>
       <div className="relative flex w-full flex-col items-center justify-center">
 
-        <div className={`relative z-0 flex w-full max-w-[400px] justify-center pointer-events-none ${photos.length ? "h-[500px]" : "h-64"}`}>
+        <div className={`relative z-0 w-full max-w-[400px] justify-center pointer-events-none ${showEbookGrid ? "hidden xl:flex" : "flex"} ${photos.length ? "h-[500px]" : "h-64"}`}>
 
           <motion.div 
             className="absolute bottom-6 w-full max-w-80 h-56 drop-shadow-2xl"
@@ -152,9 +153,30 @@ export function InteractiveFolderGallery({
           </div>
         )}
 
+        {showEbookGrid && (
+          <div className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3 xl:hidden">
+            {photos.map((photo) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => onPhotoSelect?.(photo.id)}
+                className="flex flex-col items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-2 text-sm text-white hover:border-primary focus-visible:outline focus-visible:outline-primary"
+              >
+                <img loading="lazy" decoding="async" src={photo.image} alt="" className="aspect-[5/7] w-full rounded-md object-contain" />
+                <span className="px-1 pb-1">{photo.alt}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {showEbookGrid && (
+          <button type="button" onClick={() => setIsFolderOpen(false)} className="mt-4 rounded-full border border-white/20 px-4 py-2 text-sm">
+            Close folder
+          </button>
+        )}
+
         <motion.div 
           animate={{ opacity: isFolderOpen && photos.length ? 1 : 0, y: isFolderOpen ? 0 : 50 }}
-          className="absolute bottom-4 lg:bottom-6 px-6 py-3 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 backdrop-blur-md text-black/50 dark:text-white/50 text-sm font-medium uppercase tracking-widest pointer-events-none"
+          className={`absolute bottom-4 lg:bottom-12 px-6 py-3 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 backdrop-blur-md text-black/50 dark:text-white/50 text-sm font-medium uppercase tracking-widest pointer-events-none ${showEbookGrid ? "hidden xl:block" : ""}`}
         >
           {dragHintText}
         </motion.div>

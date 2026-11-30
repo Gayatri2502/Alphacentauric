@@ -6,6 +6,7 @@ import { ebooks, type Ebook } from "@/data/ebooks";
 
 export function WorkHero() {
   const reader = useRef<HTMLDialogElement>(null);
+  const readerPage = useRef<HTMLDivElement>(null);
   const [book, setBook] = useState<Ebook>();
   const [page, setPage] = useState(0);
 
@@ -15,6 +16,11 @@ export function WorkHero() {
     setBook(selected);
     setPage(0);
     reader.current?.showModal();
+  }
+
+  function showPage(index: number) {
+    setPage(index);
+    if (readerPage.current) readerPage.current.scrollTop = 0;
   }
 
   return (
@@ -32,18 +38,20 @@ export function WorkHero() {
           className="py-8 lg:py-12"
         />
       </div>
-      <dialog ref={reader} aria-label={book?.title ?? "Ebook preview"} className="m-auto max-h-[90dvh] w-[min(94vw,52rem)] overflow-y-auto rounded-xl bg-zinc-950 p-4 text-white backdrop:bg-black/80 sm:p-6">
+      <dialog ref={reader} aria-label={book?.title ?? "Ebook preview"} className="m-auto max-h-[90dvh] w-[min(94vw,52rem)] overflow-hidden rounded-xl bg-zinc-950 p-4 text-white backdrop:bg-black/80 sm:p-6">
         <header className="mb-4 flex items-center justify-between gap-4">
           <h3 className="font-semibold">{book?.title}</h3>
           <form method="dialog"><button className="rounded-lg border border-white/20 px-4 py-2">Close</button></form>
         </header>
         {book && (
           <>
-            <img src={book.pages[page]} alt={`${book.title}, page ${page + 1}`} draggable={false} className="mx-auto max-h-[65dvh] max-w-full object-contain" />
+            <div ref={readerPage} tabIndex={0} aria-label="Preview page" className="max-h-[58dvh] overflow-auto rounded bg-white">
+              <img src={book.pages[page]} alt={`${book.title}, page ${page + 1}`} draggable={false} className="mx-auto h-auto w-full" />
+            </div>
             <nav aria-label="Ebook pages" className="mt-4 flex items-center justify-between gap-2 text-sm">
-              <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded-lg border border-white/20 px-3 py-2 disabled:opacity-40">Previous</button>
+              <button type="button" disabled={page === 0} onClick={() => showPage(page - 1)} className="rounded-lg border border-white/20 px-3 py-2 disabled:opacity-40">Previous</button>
               <span aria-live="polite">{page + 1} / {book.pages.length}</span>
-              <button type="button" disabled={page === book.pages.length - 1} onClick={() => setPage(page + 1)} className="rounded-lg border border-white/20 px-3 py-2 disabled:opacity-40">Next</button>
+              <button type="button" disabled={page === book.pages.length - 1} onClick={() => showPage(page + 1)} className="rounded-lg border border-white/20 px-3 py-2 disabled:opacity-40">Next</button>
             </nav>
           </>
         )}
