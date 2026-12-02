@@ -7,7 +7,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from
 
 const testimonials = [
   {
-    quote: "Gayatri helped us map where enquiries were getting stuck and showed us how to use WhatsApp Business for quick replies and follow-ups.",
+    quote: "This team helped us map where enquiries were getting stuck and showed us how to use WhatsApp Business for quick replies and follow-ups.",
     author: "Rhea Mehta",
     company: "Juniper Box Co.",
     service: "WhatsApp Business",
