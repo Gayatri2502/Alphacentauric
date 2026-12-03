@@ -1,5 +1,17 @@
 [
   {
+    "description": "A pickleball court booking demo with a live calendar interface, singles and doubles sessions, and a voice assistant interface. Court photo by Netometry (CC0).",
+    "fork": false,
+    "homepage": "https://rally-blacktop.vercel.app/",
+    "html_url": "https://github.com/Gayatri2502/rally-blacktop",
+    "language": "JavaScript",
+    "name": "Rally Blacktop",
+    "private": true,
+    "updated_at": "2026-12-03T06:00:00Z",
+    "lab": false,
+    "screenshot": "/images/projects/rally-blacktop.jpg"
+  },
+  {
     "description": null,
     "fork": false,
     "homepage": "https://moonlight-cafe-reservations.vercel.app",
