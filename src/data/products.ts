@@ -72,7 +72,7 @@ export const products: Product[] = [
       "Licence for one business, including client projects",
     ],
     priceUsd: 79,
-    gumroadUrl: "",
+    gumroadUrl: "https://centauric.gumroad.com/l/freelance-tracker-template",
   },
   {
     id: "usd-paperwork-pack",
@@ -85,7 +85,7 @@ export const products: Product[] = [
       "No GST or PAN fields, priced in USD",
     ],
     priceUsd: 39,
-    gumroadUrl: "",
+    gumroadUrl: "https://centauric.gumroad.com/l/usd-paperwork-pack",
   },
 ];
 
