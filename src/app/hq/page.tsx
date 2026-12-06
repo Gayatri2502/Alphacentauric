@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+
+import { AGENTS, AGENT_ORDER, PLAYBOOK_LIMIT, PLAYBOOK_NOTE_MAX, agentLabel, type AgentId } from "@/config/agent-team";
 
 import { hqConfigured, isHqSignedIn } from "@/lib/hq-auth";
 import { db, supabaseConfigured } from "@/lib/supabase-admin";
 
-import { logout, markSent, optOut, reject } from "./actions";
+import { forgetNote, logout, markSent, optOut, reject, teachAgent } from "./actions";
 import { LoginForm } from "./LoginForm";
 
 // Always render per request: it reads the sign-in cookie and live data.
@@ -33,7 +36,22 @@ type Report = { id: string; created_at: string; title: string; body_md: string }
 type Run = { agent: string; job: string; ok: boolean | null; started_at: string; error: string | null };
 type LeadScore = { enquiry_id: string; fit_score: number; priority: string; summary: string; next_step: string | null; scored_at: string };
 
-const agentName: Record<string, string> = { mimi: "Mimi (CMO)", growth: "Growth", ops: "Operations", human: "You", system: "System" };
+type Memory = { agent: string; value: unknown };
+
+function Avatar({ agent, size = 28 }: { agent: string; size?: number }) {
+  const a = AGENTS[agent as AgentId];
+  if (!a) return null;
+  return (
+    <Image
+      src={a.avatar}
+      alt={a.name}
+      width={size}
+      height={size}
+      className="inline-block shrink-0 rounded-full border border-white/15 bg-white/5 object-cover object-top"
+      style={{ width: size, height: size }}
+    />
+  );
+}
 
 function when(iso: string) {
   return new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -69,21 +87,91 @@ export default async function HqPage() {
   }
 
   const since = new Date(Date.now() - 14 * 86400_000).toISOString();
-  const [pending, recent, events, reports, runs, leads] = await Promise.all([
+  const [pending, recent, events, reports, runs, leads, playbooks] = await Promise.all([
     db<Approval[]>("approvals", { query: { select: "*", status: "eq.pending", order: "created_at.asc", limit: 50 } }),
     db<Approval[]>("approvals", { query: { select: "*", status: "in.(sent,rejected)", decided_at: `gte.${since}`, order: "decided_at.desc", limit: 20 } }),
     db<AgentEvent[]>("agent_events", { query: { select: "id,created_at,agent,type,summary", order: "created_at.desc", limit: 40 } }),
     db<Report[]>("agent_reports", { query: { select: "id,created_at,title,body_md", order: "period_start.desc", limit: 1 } }),
     db<Run[]>("agent_runs", { query: { select: "agent,job,ok,started_at,error", order: "started_at.desc", limit: 60 } }),
     db<LeadScore[]>("lead_scores", { query: { select: "*", priority: "in.(hot,warm)", scored_at: `gte.${since}`, order: "fit_score.desc", limit: 10 } }),
+    db<Memory[]>("agent_memory", { query: { select: "agent,value", key: "eq.playbook" } }),
   ]);
+  const notesFor = (agent: string): string[] => {
+    const v = playbooks.find((p) => p.agent === agent)?.value;
+    return Array.isArray(v) ? v.filter((n): n is string => typeof n === "string") : [];
+  };
+  const lastActive = new Map<string, string>();
+  for (const r of runs) if (!lastActive.has(r.agent)) lastActive.set(r.agent, r.started_at);
 
   const lastRun = new Map<string, Run>();
   for (const r of runs) if (!lastRun.has(`${r.agent}.${r.job}`)) lastRun.set(`${r.agent}.${r.job}`, r);
 
   return (
     <Shell signedIn>
-      <section aria-labelledby="approvals" className="mt-8">
+      <section aria-labelledby="team" className="mt-8">
+        <h2 id="team" className="sr-only">Your agent team</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {AGENT_ORDER.map((id) => {
+            const a = AGENTS[id];
+            const notes = notesFor(id);
+            const last = lastActive.get(id);
+            return (
+              <article key={id} className={card}>
+                <div className="flex items-center gap-3">
+                  <Image src={a.avatar} alt={a.name} width={64} height={64} className="h-16 w-16 object-contain" />
+                  <div>
+                    <h3 className="text-lg font-semibold">{a.name}</h3>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-primary">{a.title}</p>
+                    <p className="mt-1 text-xs text-zinc-500">{last ? `Last job ${when(last)}` : "No jobs yet"}</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm text-zinc-300">{a.mission}</p>
+                {a.teachable ? (
+                  <details className="mt-3 text-sm">
+                    <summary className="cursor-pointer text-zinc-300">
+                      Teach {a.name} ({notes.length}/{PLAYBOOK_LIMIT} notes)
+                    </summary>
+                    <ul className="mt-2 space-y-1">
+                      {notes.map((n, i) => (
+                        <li key={n} className="flex items-start justify-between gap-2 text-zinc-300">
+                          <span>• {n}</span>
+                          <form action={forgetNote}>
+                            <input type="hidden" name="agent" value={id} />
+                            <input type="hidden" name="index" value={i} />
+                            <button className="text-xs text-zinc-500 hover:text-zinc-300" aria-label={`Remove note: ${n}`}>
+                              Remove
+                            </button>
+                          </form>
+                        </li>
+                      ))}
+                    </ul>
+                    <form action={teachAgent} className="mt-2 flex gap-2">
+                      <input type="hidden" name="agent" value={id} />
+                      <input
+                        name="note"
+                        required
+                        minLength={3}
+                        maxLength={PLAYBOOK_NOTE_MAX}
+                        aria-label={`Note for ${a.name}`}
+                        placeholder={id === "growth" ? "e.g. Skip clinics with one location" : "e.g. List invoices 7+ days overdue first"}
+                        className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/30 px-3 py-1.5 text-sm"
+                      />
+                      <button className={`${btn} bg-primary text-primary-foreground`}>Teach</button>
+                    </form>
+                    <p className="mt-2 text-xs text-zinc-500">
+                      Read before {a.name}&apos;s next job. Safety rules (no sending, opt-outs, limits) are in code and can&apos;t be changed by a note.
+                    </p>
+                  </details>
+                ) : (
+                  <p className="mt-3 text-xs text-zinc-500">Mimi&apos;s voice and rules are set in her n8n config on your Mac.</p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section aria-labelledby="approvals" className="mt-10">
         <h2 id="approvals" className="text-xl font-semibold">
           Waiting for you ({pending.length})
         </h2>
@@ -96,8 +184,9 @@ export default async function HqPage() {
             <article key={a.id} className={card}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-semibold">{a.title}</h3>
-                <span className="text-xs text-zinc-500">
-                  {agentName[a.agent] ?? a.agent} · {when(a.created_at)}
+                <span className="flex items-center gap-2 text-xs text-zinc-500">
+                  <Avatar agent={a.agent} size={22} />
+                  {agentLabel(a.agent)} · {when(a.created_at)}
                 </span>
               </div>
               {a.to_email && (
@@ -156,7 +245,7 @@ export default async function HqPage() {
         {reports[0] ? (
           <pre className={`${card} mt-3 whitespace-pre-wrap font-sans text-sm text-zinc-200`}>{reports[0].body_md}</pre>
         ) : (
-          <p className="mt-2 text-sm text-zinc-400">The first weekly report arrives on Monday morning.</p>
+          <p className="mt-2 text-sm text-zinc-400">Toto&apos;s first weekly report and team scorecard arrive on Monday morning.</p>
         )}
       </section>
 
@@ -167,11 +256,14 @@ export default async function HqPage() {
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
             {events.map((e) => (
-              <li key={e.id} className="border-b border-white/5 pb-2">
-                <span className="text-xs text-zinc-500">
-                  {when(e.created_at)} · {agentName[e.agent] ?? e.agent}
+              <li key={e.id} className="flex gap-3 border-b border-white/5 pb-2">
+                <Avatar agent={e.agent} size={28} />
+                <span>
+                  <span className="text-xs text-zinc-500">
+                    {when(e.created_at)} · {agentLabel(e.agent)}
+                  </span>
+                  <span className="block text-zinc-200">{e.summary}</span>
                 </span>
-                <span className="block text-zinc-200">{e.summary}</span>
               </li>
             ))}
             {events.length === 0 && <li className="text-zinc-400">No activity yet. Start the agents on your Mac.</li>}
@@ -182,7 +274,10 @@ export default async function HqPage() {
           <ul className="mt-3 space-y-1 text-sm">
             {[...lastRun.entries()].map(([k, r]) => (
               <li key={k} className="flex justify-between gap-3 border-b border-white/5 py-1">
-                <span>{k}</span>
+                <span className="flex items-center gap-2">
+                  <Avatar agent={r.agent} size={20} />
+                  {AGENTS[r.agent as AgentId]?.name ?? r.agent} · {r.job}
+                </span>
                 <span className={r.ok === false ? "text-red-400" : "text-zinc-400"} title={r.error ?? undefined}>
                   {r.ok === false ? "failed" : r.ok ? "ok" : "running"} · {when(r.started_at)}
                 </span>
@@ -223,7 +318,7 @@ function Shell({ children, signedIn = false }: { children: React.ReactNode; sign
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mono-label text-primary">Alphacentauric Studio · HQ</p>
-            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em]">Agent team</h1>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em]">Momo, Mimi &amp; Toto</h1>
           </div>
           {signedIn && (
             <form action={logout}>
