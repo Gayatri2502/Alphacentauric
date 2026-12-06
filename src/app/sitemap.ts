@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/config/url";
 
 const publicPages = [
   "/",
@@ -13,6 +14,6 @@ const publicPages = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicPages.map((path) => ({
-    url: new URL(path, "https://alphacentauric.com").href,
+    url: new URL(path, SITE_URL).href,
   }));
 }

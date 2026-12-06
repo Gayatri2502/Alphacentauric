@@ -1,4 +1,5 @@
 import { companyInfo } from "@/data/companyInfo";
+import { SITE_URL } from "@/config/url";
 import {
   NAV_ITEMS,
   SKILL_CATEGORIES,
@@ -20,7 +21,7 @@ export const siteConfig = {
   email: companyInfo.email,
   location: companyInfo.location,
   availability: companyInfo.availability,
-  url: "https://alphacentauric.dev",
+  url: SITE_URL,
   ogImage: "/images/og/default.png",
   social: { ...companyInfo.social },
   navItems: NAV_ITEMS,
