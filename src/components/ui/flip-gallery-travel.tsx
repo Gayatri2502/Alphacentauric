@@ -37,13 +37,13 @@ function FlipCard({ item, index }: { item: FlipGalleryItem; index: number }) {
       >
         {/* Front */}
         <div
-          className="absolute inset-0 overflow-hidden rounded-2xl border border-[#F2F0EB]/10 bg-[#141415]"
+          className="absolute inset-0 overflow-hidden rounded-2xl border border-foreground/10 bg-[#141415]"
           style={{ backfaceVisibility: "hidden" }}
         >
           <img src={item.src} alt={item.alt || item.title} className="h-full w-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-4">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase text-white border border-white/20">
+            <div className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 backdrop-blur px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase text-white border border-white/20">
               <MapPin className="size-3" />
               {item.location}
             </div>
@@ -58,22 +58,22 @@ function FlipCard({ item, index }: { item: FlipGalleryItem; index: number }) {
 
         {/* Back */}
         <div
-          className="absolute inset-0 overflow-hidden rounded-2xl border border-[#F2F0EB]/10 bg-[#F2F0EB] p-6 flex flex-col"
+          className="absolute inset-0 overflow-hidden rounded-2xl border border-foreground/10 bg-paper p-6 flex flex-col"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
-          <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.14em] uppercase text-[#0A0A0A]/60">
+          <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.14em] uppercase text-background/60">
             <Plane className="size-3" />
             {String(index + 1).padStart(2, "0")} — {item.location}
           </div>
-          <h3 className="mt-3 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-[#0A0A0A]">{item.title}</h3>
-          <p className="mt-3 text-sm leading-6 text-[#0A0A0A]/60 line-clamp-4">
+          <h3 className="mt-3 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-background">{item.title}</h3>
+          <p className="mt-3 text-sm leading-6 text-background/60 line-clamp-4">
             {item.description || "Wandering with purpose — capturing light, stories, and the quiet between destinations."}
           </p>
-          <div className="mt-auto flex items-center gap-2 pt-4 border-t border-[#0A0A0A]/10">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-3 py-1.5 text-xs font-semibold text-white">
+          <div className="mt-auto flex items-center gap-2 pt-4 border-t border-background/10">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-background px-3 py-1.5 text-xs font-semibold text-white">
               <MapPin className="size-3" /> {item.location}
             </span>
-            <span className="ml-auto font-mono text-[10px] tracking-widest uppercase text-[#0A0A0A]/40">Hover to flip back</span>
+            <span className="ml-auto font-mono text-[10px] tracking-widest uppercase text-background/40">Hover to flip back</span>
           </div>
         </div>
       </motion.div>

@@ -63,7 +63,7 @@ export default function ExperimentsPage() {
             const description = details?.description || repo.description || "Explore the project repository for details and documentation.";
 
             return (
-              <article key={repo.name} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#11121a]">
+              <article key={repo.name} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-card">
                 <div className="relative flex aspect-video items-center justify-center bg-gradient-to-br from-[#263c3e] via-[#141e22] to-[#101116]">
                   {screenshot ? (
                     <img src={screenshot} alt={`${title} project screenshot`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />

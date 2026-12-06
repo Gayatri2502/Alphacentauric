@@ -218,7 +218,7 @@ export default async function HqPage() {
 
 function Shell({ children, signedIn = false }: { children: React.ReactNode; signedIn?: boolean }) {
   return (
-    <div className="min-h-screen bg-[#08080A] pb-24 pt-32 text-[#F2F0EB]">
+    <div className="min-h-screen bg-background pb-24 pt-32 text-foreground">
       <div className="container-custom">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>

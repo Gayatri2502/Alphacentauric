@@ -72,7 +72,7 @@ export function StudioNotchHeader({ children }: { children: React.ReactNode }) {
       <a
         href={companyInfo.social.whatsapp}
         aria-label="Chat on WhatsApp"
-        className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-zinc-800 dark:bg-zinc-900 border border-zinc-700 dark:border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-200 dark:text-zinc-100 hover:bg-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 transition-colors"
+        className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 dark:bg-zinc-900 border border-zinc-700 dark:border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-200 dark:text-zinc-100 hover:bg-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 transition-colors"
       >
         <img src="/images/icons/whatsapp.svg" alt="" width={14} height={14} />
         <span className="hidden lg:inline">WhatsApp</span>
@@ -96,7 +96,7 @@ export function StudioNotchHeader({ children }: { children: React.ReactNode }) {
       logo={LogoSlot}
       rightContent={RightContentSlot}
       onActiveChange={handleActiveChange}
-      className="bg-[#F2F0EB] dark:bg-[#F2F0EB] p-0 md:p-3"
+      className="bg-[#070807] p-0 md:p-3"
     >
       {children}
     </NotchNav>

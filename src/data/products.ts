@@ -1,3 +1,5 @@
+import { storeConfig } from "@/config/store";
+import { demoProducts } from "@/data/demo-products";
 import { ebooks } from "@/data/ebooks";
 
 /**
@@ -14,6 +16,17 @@ import { ebooks } from "@/data/ebooks";
 
 export type ProductKind = "ebook" | "bundle" | "template" | "paperwork";
 
+/** Shop catalogue groups, in the order the filter chips show them. */
+export const STORE_CATEGORIES = [
+  { id: "website-template", label: "Website templates" },
+  { id: "automation", label: "AI automations" },
+  { id: "crm-erp", label: "CRM, ERP & business apps" },
+  { id: "ebook", label: "E-books & guides" },
+  { id: "paperwork", label: "Client paperwork" },
+] as const;
+
+export type StoreCategory = (typeof STORE_CATEGORIES)[number]["id"];
+
 export interface Product {
   id: string;
   kind: ProductKind;
@@ -27,6 +40,15 @@ export interface Product {
   image?: string;
   /** Public Gumroad product URL. Empty until the product exists on Gumroad. */
   gumroadUrl: string;
+  category: StoreCategory;
+  /** Short tags shown on cards, e.g. the tech stack. */
+  tags?: string[];
+  /** Longer description for the product page. */
+  description?: string;
+  /** Placeholder product for previewing the shop design. Never for sale. */
+  demo?: boolean;
+  /** Shown first under "Featured" sort. */
+  featured?: boolean;
 }
 
 const ebookSummaries: Record<string, string> = {
@@ -57,12 +79,14 @@ const ebookProducts: Product[] = ebooks.map((book) => ({
     "Free updates to this edition",
   ],
   priceUsd: 2,
+  category: "ebook",
+  tags: ["PDF", "Kit"],
   image: book.cover,
   // Gumroad product URLs use the e-book id as the slug.
   gumroadUrl: `https://centauric.gumroad.com/l/${book.id}`,
 }));
 
-export const products: Product[] = [
+const realProducts: Product[] = [
   ...ebookProducts,
   {
     id: "ebook-bundle",
@@ -72,6 +96,8 @@ export const products: Product[] = [
       "Every Alphacentauric e-book in one download, for less than the price of five separately.",
     includes: ["All 6 PDF e-books", "Free updates to these editions"],
     priceUsd: 9,
+    category: "ebook",
+    tags: ["6 PDFs"],
     image: ebooks[0]?.cover,
     gumroadUrl: "",
   },
@@ -87,6 +113,9 @@ export const products: Product[] = [
       "Licence for one business, including client projects",
     ],
     priceUsd: 79,
+    category: "crm-erp",
+    tags: ["React", "Firebase", "Vite"],
+    featured: true,
     gumroadUrl: "https://centauric.gumroad.com/l/freelance-tracker-template",
   },
   {
@@ -101,8 +130,16 @@ export const products: Product[] = [
       "No GST or PAN fields, priced in USD",
     ],
     priceUsd: 39,
+    category: "paperwork",
+    tags: ["5 PDFs", "USD"],
     gumroadUrl: "https://centauric.gumroad.com/l/usd-paperwork-pack",
   },
+];
+
+/** Every product the site knows about. Demo products are included only while storeConfig.showDemoProducts is true. */
+export const products: Product[] = [
+  ...(storeConfig.showDemoProducts ? demoProducts : []),
+  ...realProducts.filter((p) => storeConfig.showEbooks || p.category !== "ebook"),
 ];
 
 export function productById(id: string): Product | undefined {
@@ -120,4 +157,24 @@ export function isGumroadUrl(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** "$1,990" — always en-US so browsers in other locales don't show "US$". */
+export function formatUsd(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    currencyDisplay: "narrowSymbol",
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+/** Gumroad checkout link, with a discount code in the path when one is given. */
+export function checkoutUrl(product: Product, code?: string | null): string | null {
+  if (!isGumroadUrl(product.gumroadUrl)) return null;
+  const url = new URL(product.gumroadUrl);
+  if (code && /^[A-Za-z0-9_-]{2,40}$/.test(code)) url.pathname = `${url.pathname.replace(/\/$/, "")}/${code}`;
+  url.searchParams.set("wanted", "true");
+  return url.toString();
 }

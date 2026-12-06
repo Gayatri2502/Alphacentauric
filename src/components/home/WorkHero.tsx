@@ -26,7 +26,7 @@ export function WorkHero() {
   }
 
   return (
-    <section id="selected-designs" className="border-y border-white/10 bg-[#08080A] text-[#F2F0EB]">
+    <section id="selected-designs" className="border-y border-white/10 bg-background text-foreground">
       <h2 className="border-b border-white/10 py-5 text-center font-display text-[clamp(2.75rem,10vw,10rem)] font-black uppercase leading-none tracking-tight">
         Ebook Guides
       </h2>

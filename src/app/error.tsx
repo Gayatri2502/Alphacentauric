@@ -23,7 +23,7 @@ export default function Error({
         <button
           type="button"
           onClick={reset}
-          className="mt-6 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-primary-foreground"
+          className="mt-6 inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-primary-foreground"
         >
           Try again
         </button>

@@ -32,7 +32,7 @@ export default function FlipGallery() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[350px] bg-[#F2F0EB] p-3 text-zinc-900 shadow-2xl sm:p-5">
+    <div className="relative mx-auto w-full max-w-[350px] bg-paper p-3 text-zinc-900 shadow-2xl sm:p-5">
       <div className="relative">
         <div aria-hidden="true" className="mb-2 font-display text-xs font-black tracking-[0.22em] sm:absolute sm:-left-10 sm:top-0 sm:mb-0 sm:text-sm sm:text-white/70 sm:[writing-mode:vertical-rl]">POLAROIDS</div>
         <div

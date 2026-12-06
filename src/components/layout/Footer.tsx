@@ -70,7 +70,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-line pt-6 mono-label text-muted-foreground">
           <span>© {year} Gayatri Samal · AI/ML Studio</span>
-          <a href="#main-content" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 hover:border-foreground/20 hover:text-foreground transition-colors">
+          <a href="#main-content" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 hover:border-foreground/20 hover:text-foreground transition-colors">
             Back to top ↑
           </a>
         </div>

@@ -5,15 +5,15 @@
  * look-and-feel decisions across components.
  */
 export const colors = {
-  background: "hsl(240 10% 3.9%)",
-  foreground: "hsl(0 0% 96%)",
-  primary: "hsl(68 100% 60%)",
-  primaryForeground: "hsl(240 10% 3.9%)",
-  accent: "hsl(188 94% 43%)",
-  border: "hsl(240 6% 18%)",
-  line: "hsl(240 6% 16%)",
-  ink: "#08080A",
-  paper: "#F2F0EB",
+  background: "#0c0d0c",
+  foreground: "#ecede8",
+  primary: "#9dff3a",
+  primaryForeground: "#10130d",
+  accent: "#9dff3a",
+  border: "#262a26",
+  line: "#232723",
+  ink: "#0c0d0c",
+  paper: "#efede7",
 } as const;
 
 export const fonts = {

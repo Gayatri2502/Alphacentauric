@@ -145,7 +145,7 @@ export function FeaturedProjects() {
               </span>
 
               <span className="col-span-12 lg:col-span-2 flex lg:justify-end items-center gap-3">
-                <span className="inline-flex items-center rounded-full bg-primary text-primary-foreground mono-label px-3 py-1 text-[10px] font-semibold">
+                <span className="inline-flex items-center rounded-lg bg-primary text-primary-foreground mono-label px-3 py-1 text-[10px] font-semibold">
                   {p.metric}
                 </span>
                 <span className="hidden lg:inline mono-label text-muted-foreground">→</span>
