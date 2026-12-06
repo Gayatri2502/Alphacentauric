@@ -30,23 +30,36 @@ export interface Product {
 }
 
 const ebookSummaries: Record<string, string> = {
-  "ecommerce-on-autopilot": "Practical AI workflows for product listings, customer service and store operations.",
-  "student-and-job-seekers": "Use AI to research roles, tailor applications and prepare for interviews.",
-  "freelancers-ai-multiplier": "Win, deliver and invoice client work faster with AI-assisted systems.",
-  "creator-economy": "Plan, produce and repurpose content with an AI-assisted creator workflow.",
-  "merchant-trader": "AI playbooks for small traders: pricing, sourcing, messaging and records.",
-  "ai-for-educators": "Lesson planning, feedback and course building with AI, done responsibly.",
+  "ecommerce-on-autopilot":
+    "Practical AI workflows for product listings, customer service and store operations.",
+  "student-and-job-seekers":
+    "Use AI to research roles, tailor applications and prepare for interviews.",
+  "freelancers-ai-multiplier":
+    "Win, deliver and invoice client work faster with AI-assisted systems.",
+  "creator-economy":
+    "Plan, produce and repurpose content with an AI-assisted creator workflow.",
+  "merchant-trader":
+    "AI playbooks for small traders: pricing, sourcing, messaging and records.",
+  "ai-for-educators":
+    "Lesson planning, feedback and course building with AI, done responsibly.",
 };
 
 const ebookProducts: Product[] = ebooks.map((book) => ({
   id: book.id,
   kind: "ebook",
   title: book.title,
-  summary: ebookSummaries[book.id] ?? "A practical AI guide from Alphacentauric Studio.",
-  includes: [`PDF e-book, ${book.pages.length} pages`, "Free updates to this edition"],
+  summary:
+    ebookSummaries[book.id] ??
+    "A practical AI guide from Alphacentauric Studio.",
+  includes: [
+    "Step-by-step PDF manual with screenshots",
+    "Companion kit: spreadsheets, tools and n8n workflows",
+    "Free updates to this edition",
+  ],
   priceUsd: 2,
   image: book.cover,
-  gumroadUrl: "",
+  // Gumroad product URLs use the e-book id as the slug.
+  gumroadUrl: `https://centauric.gumroad.com/l/${book.id}`,
 }));
 
 export const products: Product[] = [
@@ -55,7 +68,8 @@ export const products: Product[] = [
     id: "ebook-bundle",
     kind: "bundle",
     title: "All 6 AI Guides Bundle",
-    summary: "Every Alphacentauric e-book in one download, for less than the price of five separately.",
+    summary:
+      "Every Alphacentauric e-book in one download, for less than the price of five separately.",
     includes: ["All 6 PDF e-books", "Free updates to these editions"],
     priceUsd: 9,
     image: ebooks[0]?.cover,
@@ -65,7 +79,8 @@ export const products: Product[] = [
     id: "freelance-tracker-template",
     kind: "template",
     title: "Freelance. Tracker — Source Code Template",
-    summary: "The React + Firebase invoice, expense and time tracker we run our own studio on.",
+    summary:
+      "The React + Firebase invoice, expense and time tracker we run our own studio on.",
     includes: [
       "Full source code (React, Vite, Firebase)",
       "Step-by-step setup guide",
@@ -78,7 +93,8 @@ export const products: Product[] = [
     id: "usd-paperwork-pack",
     kind: "paperwork",
     title: "International Client Paperwork Pack (USD)",
-    summary: "Fillable quotation, invoice, NDA, service agreement and SOW for US, UK and EU clients.",
+    summary:
+      "Fillable quotation, invoice, NDA, service agreement and SOW for US, UK and EU clients.",
     includes: [
       "5 fillable PDF templates",
       "How-to guide with clause notes",
@@ -97,7 +113,10 @@ export function productById(id: string): Product | undefined {
 export function isGumroadUrl(url: string): boolean {
   try {
     const { protocol, hostname } = new URL(url);
-    return protocol === "https:" && (hostname === "gumroad.com" || hostname.endsWith(".gumroad.com"));
+    return (
+      protocol === "https:" &&
+      (hostname === "gumroad.com" || hostname.endsWith(".gumroad.com"))
+    );
   } catch {
     return false;
   }
