@@ -39,7 +39,7 @@ const ebookSummaries: Record<string, string> = {
   "creator-economy":
     "Plan, produce and repurpose content with an AI-assisted creator workflow.",
   "merchant-trader":
-    "AI playbooks for small traders: pricing, sourcing, messaging and records.",
+    "Verify parties, check lab reports, price from landed cost and protect payments.",
   "ai-for-educators":
     "Lesson planning, feedback and course building with AI, done responsibly.",
 };
