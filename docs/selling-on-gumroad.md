@@ -11,7 +11,7 @@ Checked against official sources on 6 Dec 2026.
   tax and VAT ([help article](https://gumroad.com/help/article/121-sales-tax-on-gumroad)),
   emails the buyer a download link, and pays out to an Indian bank in INR.
 - Cost: 10% + $0.50 per direct sale, plus card processing (about 2.9% + $0.30).
-  A $12 e-book leaves roughly $9.90; a $79 template roughly $68.
+  A $2 e-book leaves roughly $0.94 (Gumroad's fixed $0.50 + card fee eat about half); the $9 bundle leaves roughly $7; a $79 template roughly $68.
   Gumroad's Discover marketplace takes 30% on sales it finds for you.
 - Payouts: weekly/monthly to an Indian bank in INR, minimum $100 balance,
   roughly 1–3 weeks from sale to bank.
@@ -55,8 +55,8 @@ Checked against official sources on 6 Dec 2026.
 
 | # | Product | Price | File to upload |
 |---|---|---|---|
-| 1–6 | Each e-book (titles in `src/data/ebooks.ts`) | $12 | The e-book PDF |
-| 7 | All 6 AI Guides Bundle | $49 | ZIP of the 6 PDFs |
+| 1–6 | Each e-book (titles in `src/data/ebooks.ts`) | $2 | The e-book PDF (rewritten manual edition) |
+| 7 | All 6 AI Guides Bundle | $9 (my suggestion, change freely) | ZIP of the 6 PDFs |
 | 8 | Freelance. Tracker — Source Code Template | $79 | `freelance-tracker-template-<sha>.zip` from Studio-House `scripts/package_template.py` |
 | 9 | International Client Paperwork Pack (USD) | $39 | `International-Client-Paperwork-Pack-USD.zip` from Studio-House `paperwork-usd/build.py` |
 
