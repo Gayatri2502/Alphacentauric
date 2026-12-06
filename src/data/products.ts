@@ -139,7 +139,7 @@ const realProducts: Product[] = [
 /** Every product the site knows about. Demo products are included only while storeConfig.showDemoProducts is true. */
 export const products: Product[] = [
   ...(storeConfig.showDemoProducts ? demoProducts : []),
-  ...realProducts,
+  ...realProducts.filter((p) => storeConfig.showEbooks || p.category !== "ebook"),
 ];
 
 export function productById(id: string): Product | undefined {

@@ -46,7 +46,7 @@ export function FlipBookSection() {
     <section className="relative bg-background text-foreground border-y border-foreground/10">
       <div className="container-custom py-10 lg:py-14">
         <div className="flex items-center gap-4 mono-label text-foreground/60 border-b border-foreground/10 pb-6">
-          <span className="text-[#D4FF32]">[05]</span>
+          <span className="text-primary">[05]</span>
           <span>Meet Gayatri & Momo</span>
           <span className="h-px flex-1 bg-foreground/10 ml-2" />
           <span className="hidden sm:inline">Alphacentauric Studio</span>

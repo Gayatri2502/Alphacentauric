@@ -21,6 +21,9 @@ export const storeConfig = {
   /** Show the demo products from src/data/demo-products.ts. Set false (or delete that file's entries) once real ones exist. */
   showDemoProducts: true,
 
+  /** Show the e-books and the e-book bundle in the shop. Off for now (Dec 2026); files and Gumroad drafts are kept. */
+  showEbooks: false,
+
   /** One site-wide offer, shared by the top banner and the timed-offer popup. */
   offer: {
     enabled: true,

@@ -8,7 +8,7 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Shop — Templates, AI automations and business apps",
   description:
-    "Website templates, AI automation workflows, CRM and ERP starter apps, e-books and client paperwork. Pay once in USD, download instantly, keep the source code.",
+    "Website templates, AI automation workflows, CRM and ERP starter apps and client paperwork. Pay once in USD, download instantly, keep the source code.",
 };
 
 const valuePoints = [
@@ -26,7 +26,7 @@ const steps = [
 const faqs = [
   {
     q: "What exactly do I download?",
-    a: "Each product page lists its files. Templates and apps include the full source code and a setup guide; automations include the workflow files; e-books include a PDF and a kit.",
+    a: "Each product page lists its files. Templates and apps include the full source code and a setup guide; automations include the workflow files; paperwork packs include fillable PDFs.",
   },
   {
     q: "Can I use it for client work?",
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "Do I need to be a developer?",
-    a: "E-books and paperwork, no. Templates and automations assume basic comfort with deploying a website or running n8n. If that isn't you, ask us to set it up.",
+    a: "Paperwork packs, no. Templates and automations assume basic comfort with deploying a website or running n8n. If that isn't you, ask us to set it up.",
   },
   {
     q: "Is it a subscription?",
@@ -63,7 +63,7 @@ export default function ShopPage() {
             <span className="block text-muted-foreground">Complete source code.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[16px] leading-7 text-foreground/80">
-            Website templates, AI automations, CRM and ERP starter apps, plus practical guides. Pick one, launch this week and own it outright.
+            Website templates, AI automations, CRM and ERP starter apps, plus client paperwork. Pick one, launch this week and own it outright.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-2">
             <a href="#catalogue" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
