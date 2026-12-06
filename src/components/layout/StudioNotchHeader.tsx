@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Briefcase, Layers, Cpu, FlaskConical, Sparkles, ArrowUpRight, Mail, Wrench, User } from "lucide-react";
+import { Briefcase, Layers, Cpu, FlaskConical, Sparkles, ArrowUpRight, Mail, Wrench, User, ShoppingBag } from "lucide-react";
 import { NotchNav, type NotchItemData } from "@/components/ui/adaptive-notch-navigation-bar";
 import { companyInfo } from "@/data/companyInfo";
 
@@ -14,6 +14,7 @@ const STUDIO_ITEMS: (NotchItemData & { href: string })[] = [
   { id: "skills", label: "Skills", icon: Cpu, href: "/skills" },
   { id: "service", label: "Service", icon: Wrench, href: "/services" },
   { id: "experiments", label: "Lab", icon: FlaskConical, href: "/experiments" },
+  { id: "shop", label: "Shop", icon: ShoppingBag, href: "/shop" },
   { id: "contact", label: "Contact", icon: Mail, href: "/contact" },
 ];
 

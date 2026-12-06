@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { InteractiveFolderGallery } from "@/components/ui/interactive-folder-gallery";
 import { ebooks, type Ebook } from "@/data/ebooks";
+import { BuyButton } from "@/components/shop/BuyButton";
+import { productById } from "@/data/products";
 
 export function WorkHero() {
   const reader = useRef<HTMLDialogElement>(null);
@@ -41,7 +43,10 @@ export function WorkHero() {
       <dialog ref={reader} aria-label={book?.title ?? "Ebook preview"} className="m-auto max-h-[90dvh] w-[min(94vw,52rem)] overflow-hidden rounded-xl bg-zinc-950 p-4 text-white backdrop:bg-black/80 sm:p-6">
         <header className="mb-4 flex items-center justify-between gap-4">
           <h3 className="font-semibold">{book?.title}</h3>
-          <form method="dialog"><button className="rounded-lg border border-white/20 px-4 py-2">Close</button></form>
+          <div className="flex items-center gap-2">
+            {book && productById(book.id) && <BuyButton product={productById(book.id)!} />}
+            <form method="dialog"><button className="rounded-lg border border-white/20 px-4 py-2">Close</button></form>
+          </div>
         </header>
         {book && (
           <>

@@ -9,6 +9,7 @@ const publicPages = [
   "/projects",
   "/skills",
   "/experiments",
+  "/shop",
   "/contact",
 ];
 
