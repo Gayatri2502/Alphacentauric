@@ -5,10 +5,10 @@ All shop switches live in `src/config/store.ts`. Edit a value, commit to `main`,
 | Feature | Setting | Default |
 | --- | --- | --- |
 | Demo products | `showDemoProducts` (entries in `src/data/demo-products.ts`) | on, labelled "Preview", not buyable |
-| Offer banner | `banner` + shared `offer` (code, %, start/end dates) | on, `LAUNCH20`, ends 31 Jan 2027 |
+| Offer banner | `banner` + shared `offer` (code, %, start/end dates) | off until the code exists in Gumroad (`LAUNCH20`, ends 31 Jan 2027) |
 | Floating cart | `floatingCart` (position, total, mini cart, animation, mobile) | on, bottom right |
-| Exit-intent popup | `exitIntent` (%, code, sensitivity, frequency, A/B variants, email capture) | on, desktop only, `STAY10` |
-| Limited-time popup | `timedOffer` (trigger: immediate / delay / scroll %) | on, after 45% scroll |
+| Exit-intent popup | `exitIntent` (%, code, sensitivity, frequency, A/B variants, email capture) | off until the code exists in Gumroad (`STAY10`), desktop only |
+| Limited-time popup | `timedOffer` (trigger: immediate / delay / scroll %) | follows `offer.enabled`, after 45% scroll |
 | Social proof | `socialProof` | **off**; real Gumroad sales only |
 | Liquid image hover | `liquidHover` (intensity, frequency, duration) | on, desktop only |
 | Lead scoring | `leadScoring` (points per answer) | 60+ = hot |

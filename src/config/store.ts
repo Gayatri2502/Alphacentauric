@@ -26,7 +26,8 @@ export const storeConfig = {
 
   /** One site-wide offer, shared by the top banner and the timed-offer popup. */
   offer: {
-    enabled: true,
+    /** Turn on after creating the code in Gumroad (Checkout → Discounts). */
+    enabled: false,
     code: "LAUNCH20",
     percentOff: 20,
     startsAt: "2026-12-01T00:00:00Z",
@@ -65,7 +66,8 @@ export const storeConfig = {
 
   /** Popup when a desktop visitor moves the mouse up to leave the tab. Never shown on phones. */
   exitIntent: {
-    enabled: true,
+    /** Turn on after creating the code in Gumroad (Checkout → Discounts). */
+    enabled: false,
     percentOff: 10,
     code: "STAY10",
     /** Pixels from the top edge that count as "leaving". Bigger = triggers more easily. */

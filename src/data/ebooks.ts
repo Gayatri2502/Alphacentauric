@@ -17,10 +17,10 @@ function ebook(id: string, title: string, pageCount: number): Ebook {
 }
 
 export const ebooks = [
-  ebook("ecommerce-on-autopilot", "Ecommerce on Autopilot", 22),
-  ebook("student-and-job-seekers", "Student and Job Seekers AI Toolkit", 22),
-  ebook("freelancers-ai-multiplier", "The Freelancer’s AI Multiplier", 22),
-  ebook("creator-economy", "Creator Economy Starter Kit", 23),
-  ebook("merchant-trader", "Merchant Trader Playbook", 24),
-  ebook("ai-for-educators", "AI for Teachers, Coaches, and Course Creators", 22),
+  ebook("ecommerce-on-autopilot", "Ecommerce on Autopilot", 18),
+  ebook("student-and-job-seekers", "Student and Job Seeker AI Toolkit", 17),
+  ebook("freelancers-ai-multiplier", "The Freelancer’s AI Multiplier", 18),
+  ebook("creator-economy", "Creator Economy Starter Kit", 16),
+  ebook("merchant-trader", "The Merchant Trader’s Playbook", 15),
+  ebook("ai-for-educators", "AI for Teachers, Coaches, and Course Creators", 12),
 ];
