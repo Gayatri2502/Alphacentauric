@@ -43,27 +43,27 @@ export function FlipBookSection() {
   }
 
   return (
-    <section className="relative bg-[#08080A] text-[#F2F0EB] border-y border-[#F2F0EB]/10">
+    <section className="relative bg-background text-foreground border-y border-foreground/10">
       <div className="container-custom py-10 lg:py-14">
-        <div className="flex items-center gap-4 mono-label text-[#F2F0EB]/60 border-b border-[#F2F0EB]/10 pb-6">
+        <div className="flex items-center gap-4 mono-label text-foreground/60 border-b border-foreground/10 pb-6">
           <span className="text-[#D4FF32]">[05]</span>
           <span>Meet Gayatri & Momo</span>
-          <span className="h-px flex-1 bg-[#F2F0EB]/10 ml-2" />
+          <span className="h-px flex-1 bg-foreground/10 ml-2" />
           <span className="hidden sm:inline">Alphacentauric Studio</span>
         </div>
 
         <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
-            <h2 className="font-display text-xl lg:text-2xl font-bold tracking-tight leading-tight text-[#F2F0EB]">
+            <h2 className="font-display text-xl lg:text-2xl font-bold tracking-tight leading-tight text-foreground">
               Hii, I&apos;m Gayatri Samal
             </h2>
-            <p className="mt-2 max-w-[420px] text-sm leading-6 text-[#F2F0EB]/70">
+            <p className="mt-2 max-w-[420px] text-sm leading-6 text-foreground/70">
               And here&apos;s my assistant, Momo. Together, we&apos;re building AI and digital tools for startups, business owners, medical teams, retailers, manufacturers, and professional service firms.
             </p>
-            <p className="mt-4 max-w-[420px] text-sm leading-6 text-[#F2F0EB]/60">
+            <p className="mt-4 max-w-[420px] text-sm leading-6 text-foreground/60">
               You know that feeling when you&apos;re watching something and suddenly an idea clicks? That&apos;s how Alphacentauric got its name. It became an obsession and a reason to keep pushing myself.
             </p>
-            <p className="mt-3 max-w-[420px] text-sm leading-6 text-[#F2F0EB]/60">
+            <p className="mt-3 max-w-[420px] text-sm leading-6 text-foreground/60">
               Every day, I realize building Alphacentauric was the best decision I could&apos;ve made. The journey has been exciting and challenging, and we&apos;re going to make it happen.
             </p>
             <div className="relative mt-6 max-w-[480px]">

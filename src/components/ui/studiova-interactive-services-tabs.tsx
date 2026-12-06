@@ -174,7 +174,7 @@ export function StudiovaServicesTabs({
                   className={`cursor-pointer rounded-2xl p-6 transition-all duration-300 border ${
                     isActive
                       ? "bg-[#141520] border-primary/60 shadow-[0_10px_30px_hsl(var(--primary)/0.1)]"
-                      : "bg-[#0d0e15]/60 border-white/5 hover:border-white/15 hover:bg-[#12131c]"
+                      : "bg-card/60 border-white/5 hover:border-white/15 hover:bg-[#12131c]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -242,7 +242,7 @@ export function StudiovaServicesTabs({
           </div>
 
           {/* Right Showcase Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl p-8 bg-[#12131d] border border-white/10 relative overflow-hidden">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl p-8 bg-card border border-white/10 relative overflow-hidden">
             {/* Dynamic Ambient Gradient Mask */}
             <div
               className={`absolute inset-0 bg-gradient-to-br ${activeService.gradient} opacity-50 pointer-events-none transition-all duration-500`}

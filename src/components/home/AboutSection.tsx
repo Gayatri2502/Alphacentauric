@@ -76,7 +76,7 @@ export function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-1 text-xs font-mono tracking-widest uppercase text-background">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-foreground px-3 py-1 text-xs font-mono tracking-widest uppercase text-background">
               <Sparkles className="size-3.5" /> Available for selective work
             </div>
 
@@ -110,10 +110,10 @@ export function AboutSection() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/about" className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-xs font-semibold tracking-widest uppercase text-background hover:bg-foreground/90 transition-colors">
+              <a href="/about" className="inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-xs font-semibold tracking-widest uppercase text-background hover:bg-foreground/90 transition-colors">
                 Read full story <ArrowRight className="size-4" />
               </a>
-              <a href={companyInfo.social.email} className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-xs font-semibold tracking-widest uppercase text-foreground hover:bg-foreground hover:text-background transition-colors">
+              <a href={companyInfo.social.email} className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-5 py-3 text-xs font-semibold tracking-widest uppercase text-foreground hover:bg-foreground hover:text-background transition-colors">
                 <Calendar className="size-4" /> Contact
               </a>
             </div>

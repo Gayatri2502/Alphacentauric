@@ -1,6 +1,6 @@
 import { ShoppingBag } from "lucide-react";
 
-import { isGumroadUrl, type Product } from "@/data/products";
+import { formatUsd, isGumroadUrl, type Product } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 /**
@@ -25,7 +25,7 @@ export function BuyButton({
       <span
         aria-disabled="true"
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-zinc-400",
+          "inline-flex items-center justify-center gap-2 rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-400",
           className,
         )}
       >
@@ -39,12 +39,12 @@ export function BuyButton({
       href={product.gumroadUrl}
       data-product-id={product.id}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90",
+        "inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90",
         className,
       )}
     >
       <ShoppingBag aria-hidden="true" className="size-4" />
-      Buy · ${product.priceUsd}
+      Buy · {formatUsd(product.priceUsd)}
     </a>
   );
 }

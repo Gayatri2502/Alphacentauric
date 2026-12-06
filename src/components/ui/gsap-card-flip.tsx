@@ -462,7 +462,7 @@ export default function GsapFlipCard({
 
           {heroItem && (
             <div
-              className="relative w-full overflow-hidden bg-[#101014] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]"
+              className="relative w-full overflow-hidden bg-card shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]"
               style={{ borderRadius: rounded, aspectRatio: heroWidth / heroHeight }}
             >
               <img loading="lazy" decoding="async"
@@ -511,7 +511,7 @@ export default function GsapFlipCard({
                   type="button"
                   onClick={() => select(itemIndex)}
                   aria-label={item.alt ?? item.caption ?? `Image ${itemIndex + 1}`}
-                  className="relative p-0 border-none overflow-hidden w-full bg-[#101014] [-webkit-tap-highlight-color:transparent]"
+                  className="relative p-0 border-none overflow-hidden w-full bg-card [-webkit-tap-highlight-color:transparent]"
                   style={{ borderRadius: rounded * 0.6, aspectRatio: thumbWidth / thumbHeight }}
                 >
                   <img loading="lazy" decoding="async"
@@ -584,7 +584,7 @@ export default function GsapFlipCard({
               }
               aria-current={(opened && isHero) || undefined}
               tabIndex={!opened ? (itemIndex === order[0] ? 0 : -1) : isHero ? -1 : 0}
-              className={`p-0 border-none bg-[#101014] overflow-hidden shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] [-webkit-tap-highlight-color:transparent] ${
+              className={`p-0 border-none bg-card overflow-hidden shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] [-webkit-tap-highlight-color:transparent] ${
                 !opened || !isHero ? "cursor-pointer" : "cursor-default"
               }`}
               style={cardStyle(itemIndex)}

@@ -129,7 +129,7 @@ export function Testimonial() {
                 transition={{ duration: 0.4 }}
                 className="mb-5 lg:mb-8"
               >
-                <span className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground border border-border rounded-full px-3 py-1">
+                <span className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground border border-border rounded-lg px-3 py-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   {current.service}
                 </span>

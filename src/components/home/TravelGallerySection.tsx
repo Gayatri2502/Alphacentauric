@@ -44,12 +44,12 @@ const travelItems: FlipGalleryItem[] = [
 
 export function TravelGallerySection() {
   return (
-    <section className="relative bg-[#F2F0EB] text-[#0A0A0A] border-y border-[#0A0A0A]/10">
+    <section className="relative bg-paper text-background border-y border-background/10">
       <div className="container-custom py-10 lg:py-14">
-        <div className="flex items-center gap-4 mono-label text-[#0A0A0A]/60 border-b border-[#0A0A0A]/10 pb-6">
-          <span className="text-[#0A0A0A]">[04]</span>
+        <div className="flex items-center gap-4 mono-label text-background/60 border-b border-background/10 pb-6">
+          <span className="text-background">[04]</span>
           <span>Beyond the models</span>
-          <span className="h-px flex-1 bg-[#0A0A0A]/10 ml-2" />
+          <span className="h-px flex-1 bg-background/10 ml-2" />
           <span className="hidden sm:inline">Flip to explore — the human behind this AI/ML studio</span>
         </div>
 
@@ -59,27 +59,27 @@ export function TravelGallerySection() {
             <h2 className="font-display text-3xl lg:text-4xl font-bold tracking-[-0.04em] leading-[0.9]">
               Wander
               <br />
-              <span className="font-light italic tracking-[-0.03em] text-[#0A0A0A]/60">to wonder.</span>
+              <span className="font-light italic tracking-[-0.03em] text-background/60">to wonder.</span>
             </h2>
-            <p className="mt-4 max-w-[360px] text-sm leading-6 text-[#0A0A0A]/60">
+            <p className="mt-4 max-w-[360px] text-sm leading-6 text-background/60">
               Travelling is my debugging ritual — new streets, new constraints. Time off makes better AI systems. These are field notes, not postcards.
-              <span className="text-[#0A0A0A] font-medium"> Hover / tap to flip.</span>
+              <span className="text-background font-medium"> Hover / tap to flip.</span>
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#0A0A0A]/10 bg-white px-3 py-2 font-mono text-[11px] tracking-widest uppercase">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-background/10 bg-white px-3 py-2 font-mono text-[11px] tracking-widest uppercase">
               <Plane className="size-3.5" /> 6 places • 18k km • always economy
             </div>
-            <div className="mt-3 flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-[#0A0A0A]/40">
+            <div className="mt-3 flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-background/40">
               <MapPin className="size-3" /> flip gallery — field notes
               <Compass className="size-3" />
             </div>
 
-            <div className="mt-8 hidden lg:block rounded-2xl border border-[#0A0A0A]/10 bg-white p-5">
+            <div className="mt-8 hidden lg:block rounded-2xl border border-background/10 bg-white p-5">
               <div className="font-mono text-[10px] tracking-[0.14em] uppercase opacity-60">Why travel in an AI/ML studio?</div>
-              <p className="mt-2 text-sm leading-6 text-[#0A0A0A]/70">
+              <p className="mt-2 text-sm leading-6 text-background/70">
                 New streets, new constraints — the same curiosity that trains better models. 3D flip on hover, tap on mobile.
               </p>
-              <div className="mt-4 h-px bg-[#0A0A0A]/10" />
+              <div className="mt-4 h-px bg-background/10" />
               <div className="mono-label mt-3 flex items-center gap-2 opacity-60">
                 <span className="size-1.5 rounded-full bg-emerald-500" /> rest sharpens the models
               </div>
@@ -92,9 +92,9 @@ export function TravelGallerySection() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#0A0A0A]/10 pt-6 mono-label text-[#0A0A0A]/50">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-background/10 pt-6 mono-label text-background/50">
           <span>Next trip: Patagonia — Dec 2026 • open to co-travel builds</span>
-          <a href="mailto:alphacentauric.ai@gmail.com" className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold tracking-widest uppercase text-white hover:bg-black transition-colors">
+          <a href="mailto:alphacentauric.ai@gmail.com" className="inline-flex items-center gap-1.5 rounded-lg bg-background px-4 py-2 text-xs font-semibold tracking-widest uppercase text-white hover:bg-black transition-colors">
             Invite to collaborate →
           </a>
         </div>

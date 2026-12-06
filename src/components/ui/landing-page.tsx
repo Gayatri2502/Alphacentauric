@@ -166,7 +166,7 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, scroll
       {/* Progress Bar */}
       <div className="fixed top-0 left-0 w-full h-0.5 bg-gradient-to-r from-border/20 via-border/40 to-border/20 z-50">
         <div 
-          className="h-full bg-gradient-to-r from-primary via-blue-600 to-blue-900 will-change-transform shadow-sm"
+          className="h-full bg-gradient-to-r from-primary via-primary/70 to-primary/30 will-change-transform shadow-sm"
           style={{ 
             transform: `scaleX(${scrollProgress})`,
             transformOrigin: 'left center',

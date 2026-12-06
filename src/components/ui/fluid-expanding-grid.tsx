@@ -36,7 +36,7 @@ export function FluidExpandingGrid({ items, className }: FluidExpandingGridProps
               layout
               onClick={() => setActiveId(isActive ? null : item.id)}
               className={cn(
-                "group relative cursor-pointer overflow-hidden rounded-2xl border border-[#0A0A0A]/10 bg-white",
+                "group relative cursor-pointer overflow-hidden rounded-2xl border border-background/10 bg-white",
                 isActive ? "md:col-span-2 md:row-span-1 lg:col-span-2" : "col-span-1",
                 "hover:shadow-lg transition-shadow"
               )}
@@ -58,7 +58,7 @@ export function FluidExpandingGrid({ items, className }: FluidExpandingGridProps
                     {item.tag}
                   </span>
                   {item.featured && (
-                    <span className="rounded-full bg-[#0A0A0A] px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase text-white">
+                    <span className="rounded-full bg-background px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase text-white">
                       Featured
                     </span>
                   )}
@@ -95,7 +95,7 @@ export function FluidExpandingGrid({ items, className }: FluidExpandingGridProps
                       >
                         <X className="size-4" />
                       </button>
-                      <div className="inline-flex self-start rounded-full bg-[#F2F0EB] border border-black/10 px-2.5 py-1 text-xs font-medium">
+                      <div className="inline-flex self-start rounded-lg bg-primary border border-black/10 px-2.5 py-1 text-xs font-medium">
                         {item.tag} • {item.status}
                       </div>
                       <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-[-0.02em]">{item.title}</h3>
@@ -106,7 +106,7 @@ export function FluidExpandingGrid({ items, className }: FluidExpandingGridProps
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-black px-4 py-2 text-xs font-semibold tracking-widest uppercase text-white hover:bg-black/90"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-black px-4 py-2 text-xs font-semibold tracking-widest uppercase text-white hover:bg-black/90"
                         >
                           View project <ArrowRight className="size-3" />
                         </a>
@@ -115,7 +115,7 @@ export function FluidExpandingGrid({ items, className }: FluidExpandingGridProps
                             e.stopPropagation();
                             setActiveId(null);
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-4 py-2 text-xs font-semibold tracking-widest uppercase hover:bg-black/5"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 px-4 py-2 text-xs font-semibold tracking-widest uppercase hover:bg-black/5"
                         >
                           Close
                         </button>

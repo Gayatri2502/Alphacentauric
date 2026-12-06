@@ -646,7 +646,7 @@ export default function ContactWithGlobe({
   return (
     <section
       className={cn(
-        "relative w-full bg-zinc-50 dark:bg-zinc-950 overflow-hidden py-20",
+        "relative w-full bg-background overflow-hidden py-20",
         className,
       )}
     >
@@ -657,9 +657,9 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: smoothEase }}
-            className="inline-flex items-center px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-400/30"
+            className="inline-flex items-center px-3 py-1 rounded-md bg-primary/10 border border-primary/30"
           >
-            <span className="text-sm text-rose-500 font-medium">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-primary">
               {subtitle}
             </span>
           </motion.div>
@@ -669,7 +669,7 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.15, ease: smoothEase }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 dark:text-white"
+            className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-foreground"
           >
             {title}
           </motion.h2>
@@ -679,7 +679,7 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.3, ease: smoothEase }}
-            className="text-base text-zinc-500 dark:text-zinc-400 max-w-xl"
+            className="text-base text-muted-foreground max-w-xl"
           >
             {description}
           </motion.p>

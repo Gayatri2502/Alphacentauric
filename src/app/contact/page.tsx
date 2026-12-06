@@ -26,7 +26,7 @@ export default function ContactPage() {
       <section
         id="enquiry"
         aria-labelledby="enquiry-title"
-        className="relative mx-auto mb-12 grid max-w-6xl overflow-hidden rounded-3xl border border-white/15 bg-[#141419] text-left text-white lg:grid-cols-[minmax(230px,0.85fr)_minmax(0,2fr)]"
+        className="relative mx-auto mb-12 grid max-w-6xl overflow-hidden rounded-3xl border border-white/15 bg-card text-left text-white lg:grid-cols-[minmax(230px,0.85fr)_minmax(0,2fr)]"
       >
         <div className="border-b border-white/10 p-6 sm:p-8 lg:border-b-0 lg:border-r">
           <p className="mb-3 text-sm font-medium text-zinc-400">Alphacentauric Studio</p>

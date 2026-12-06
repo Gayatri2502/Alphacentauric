@@ -37,7 +37,7 @@ export function VaultFlipSection() {
   }
 
   return (
-    <section ref={showcase} aria-labelledby="project-showcase-title" className="border-y border-white/10 bg-[#08080A] text-[#F2F0EB]">
+    <section ref={showcase} aria-labelledby="project-showcase-title" className="border-y border-white/10 bg-background text-foreground">
       <div className="container-custom py-6">
         <h2 id="project-showcase-title" className="mono-label flex items-center gap-4 border-b border-white/10 pb-4 text-white/70">
           <span>Project Showcase</span>

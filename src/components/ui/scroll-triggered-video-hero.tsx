@@ -177,7 +177,7 @@ const DynamicNav = ({
           <circle cx="24" cy="24" r="18" className="stroke-white/10" strokeWidth="2" fill="none" />
           <motion.circle
             cx="24" cy="24" r="18"
-            className="stroke-indigo-500"
+            className="stroke-primary"
             strokeWidth="2"
             fill="none"
             strokeDasharray="113"
@@ -240,12 +240,12 @@ export default function CinematicScrol() {
               className="max-w-4xl pointer-events-auto"
             >
               {chapter.id === "1" && (
-                <p className="mb-6 inline-block rounded-full bg-indigo-200 px-4 py-2 text-sm font-bold text-indigo-950 shadow-lg shadow-indigo-950/40 md:text-base">Why work with Alphacentauric?</p>
+                <p className="mb-6 inline-block rounded-md bg-primary/10 border border-primary/30 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Why work with Alphacentauric?</p>
               )}
               {/* Header Line */}
               <motion.div variants={fadeIn} className="flex items-center gap-4 mb-6">
-                <div className="h-0.5 w-12 bg-indigo-500" />
-                <span className="text-xs font-bold uppercase tracking-[0.3em] text-indigo-400">
+                <div className="h-0.5 w-12 bg-primary" />
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
                   Reason {chapter.id}
                 </span>
               </motion.div>
