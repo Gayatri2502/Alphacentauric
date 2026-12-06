@@ -19,9 +19,9 @@ Checked against official sources on 6 Dec 2026.
 ## How checkout and delivery work
 
 1. A buyer clicks **Buy** on alphacentauric.com/shop (or inside the e-book reader).
-2. Gumroad's official script (`https://gumroad.com/js/gumroad.js`) opens
-   checkout in an overlay. If the script is blocked, the link opens the Gumroad
-   product page instead.
+2. The button is a plain link to the Gumroad product page. (Gumroad's overlay
+   script isn't used because the site's security policy only allows our own
+   scripts and frames; a link needs no change to it.)
 3. Gumroad charges the card, adds tax/VAT, and emails the download link.
    **Our site never stores files or card details.**
 4. Gumroad sends a "Ping" to `/api/gumroad/ping`. The route checks a secret

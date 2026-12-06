@@ -1,20 +1,23 @@
-"use client";
-
-import Script from "next/script";
 import { ShoppingBag } from "lucide-react";
 
 import { isGumroadUrl, type Product } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 /**
- * Buy button for a Gumroad product.
+ * Buy button for a Gumroad product: a plain link to the Gumroad product page,
+ * where Gumroad handles payment, tax and the download email.
  *
- * gumroad.js (Gumroad's official embed script) opens checkout in an overlay
- * on top of our page. If the script is blocked or slow, the plain link still
- * opens the Gumroad product page, so checkout never depends on our JS.
- * Next.js loads a <Script> with the same id only once per page.
+ * We don't load Gumroad's overlay script (gumroad.js): the site's Content
+ * Security Policy (next.config.mjs) allows scripts and frames only from our own
+ * domain, and a plain link works without loosening it.
  */
-export function BuyButton({ product, className }: { product: Product; className?: string }) {
+export function BuyButton({
+  product,
+  className,
+}: {
+  product: Product;
+  className?: string;
+}) {
   const live = isGumroadUrl(product.gumroadUrl);
 
   if (!live) {
@@ -32,20 +35,17 @@ export function BuyButton({ product, className }: { product: Product; className?
   }
 
   return (
-    <>
-      <Script id="gumroad-js" src="https://gumroad.com/js/gumroad.js" strategy="lazyOnload" />
-      <a
-        href={product.gumroadUrl}
-        data-product-id={product.id}
-        className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90",
-          className,
-        )}
-      >
-        <ShoppingBag aria-hidden="true" className="size-4" />
-        Buy · ${product.priceUsd}
-      </a>
-    </>
+    <a
+      href={product.gumroadUrl}
+      data-product-id={product.id}
+      className={cn(
+        "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90",
+        className,
+      )}
+    >
+      <ShoppingBag aria-hidden="true" className="size-4" />
+      Buy · ${product.priceUsd}
+    </a>
   );
 }
 
