@@ -46,7 +46,7 @@ export function ScrollingAnimation({
           style={{ y: textY }}
           className="font-mono text-xs tracking-[0.32em] uppercase text-foreground/50"
         >
-          {subtitle} — 09 experiments
+          {subtitle}
         </motion.p>
 
         <h1 className="mt-4 font-display font-black leading-[0.85] tracking-[-0.06em] text-foreground flex flex-wrap justify-center gap-[0.06em]">

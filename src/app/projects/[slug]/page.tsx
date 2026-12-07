@@ -155,7 +155,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             <div className="space-y-6">
               <div className="card-hover p-6 sticky top-24">
-                <h3 className="text-heading-md font-semibold text-foreground mb-6">Links</h3>
+                {(typedProject.githubUrl || typedProject.liveUrl || typedProject.demoUrl) ? (
+                  <h3 className="text-heading-md font-semibold text-foreground mb-6">Links</h3>
+                ) : (
+                  <p className="mb-6 text-sm text-muted-foreground">Private system: no public demo or source code. Ask us for a walkthrough.</p>
+                )}
                 <div className="space-y-3">
                   {typedProject.githubUrl && (
                     <a
