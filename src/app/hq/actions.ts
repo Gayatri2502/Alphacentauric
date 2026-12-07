@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 
 import { HQ_COOKIE, checkPassword, isHqSignedIn, newSessionValue, sessionCookieOptions } from "@/lib/hq-auth";
+import { PLAYBOOK_LIMIT, PLAYBOOK_NOTE_MAX } from "@/config/agent-team";
 import { db } from "@/lib/supabase-admin";
 
 export type LoginState = { error?: string };
@@ -93,5 +94,55 @@ export async function optOut(formData: FormData): Promise<void> {
   if (row.status === "pending") await setApproval(row.id, "rejected", "Opted out");
   await setProspect(row, "opted-out");
   await logEvent("opt_out", `Opt-out recorded for ${email || row.title}`, row.id);
+  revalidatePath("/hq");
+}
+
+// ---------- Teaching the agents ----------
+// Notes are stored in agent_memory (key "playbook") and put in front of the agent's
+// AI requests on its next job. Hard rules live in code, so a note can't override them.
+
+const TEACHABLE = new Set(["growth", "ops"]);
+
+async function loadPlaybook(agent: string): Promise<string[]> {
+  const rows = await db<{ value: unknown }[]>("agent_memory", {
+    query: { select: "value", agent: `eq.${agent}`, key: "eq.playbook", limit: 1 },
+  });
+  const value = rows[0]?.value;
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+}
+
+async function savePlaybook(agent: string, notes: string[]) {
+  await db("agent_memory", {
+    method: "POST",
+    query: { on_conflict: "agent,key" },
+    body: [{ agent, key: "playbook", value: notes, updated_at: new Date().toISOString() }],
+    prefer: "resolution=merge-duplicates",
+  });
+}
+
+export async function teachAgent(formData: FormData): Promise<void> {
+  if (!(await isHqSignedIn())) throw new Error("Not signed in");
+  const agent = String(formData.get("agent") ?? "");
+  if (!TEACHABLE.has(agent)) throw new Error("Unknown agent");
+  const note = String(formData.get("note") ?? "").replace(/\s+/g, " ").trim().slice(0, PLAYBOOK_NOTE_MAX);
+  if (note.length < 3) return;
+  const notes = await loadPlaybook(agent);
+  if (notes.includes(note)) return;
+  await savePlaybook(agent, [...notes, note].slice(-PLAYBOOK_LIMIT));
+  await db("agent_events", {
+    method: "POST",
+    body: [{ agent: "human", type: "playbook_note", summary: `You taught ${agent === "growth" ? "Momo" : "Toto"}: ${note}`.slice(0, 500) }],
+  });
+  revalidatePath("/hq");
+}
+
+export async function forgetNote(formData: FormData): Promise<void> {
+  if (!(await isHqSignedIn())) throw new Error("Not signed in");
+  const agent = String(formData.get("agent") ?? "");
+  if (!TEACHABLE.has(agent)) throw new Error("Unknown agent");
+  const index = Number(formData.get("index"));
+  const notes = await loadPlaybook(agent);
+  if (!Number.isInteger(index) || index < 0 || index >= notes.length) return;
+  await savePlaybook(agent, notes.filter((_, i) => i !== index));
   revalidatePath("/hq");
 }
