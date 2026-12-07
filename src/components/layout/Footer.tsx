@@ -10,8 +10,8 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <a href="/" className="flex items-center gap-3">
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-display text-sm font-bold">GS</span>
-              <span className="font-display font-semibold">Gayatri Samal</span>
+              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-display text-sm font-bold">AC</span>
+              <span className="font-display font-semibold">Alphacentauric</span>
               <span className="mono-label text-muted-foreground hidden sm:inline">— AI/ML Studio</span>
             </a>
             <p className="mt-4 max-w-[420px] text-sm leading-6 text-muted-foreground">
@@ -69,7 +69,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-line pt-6 mono-label text-muted-foreground">
-          <span>© {year} Gayatri Samal · AI/ML Studio</span>
+          <span>© {year} Alphacentauric · AI/ML Studio</span>
           <a href="#main-content" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 hover:border-foreground/20 hover:text-foreground transition-colors">
             Back to top ↑
           </a>

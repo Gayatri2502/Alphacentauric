@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getRelatedProjects } from "@/services/projects";
 import { ArrowRight, Github, ExternalLink, Mail } from "lucide-react";
@@ -11,15 +12,13 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const resolvedParams = await params;
   const project = getProjectBySlug(resolvedParams.slug);
   if (!project) return { title: "Project Not Found" };
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.description,
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      images: project.image ? [project.image] : [],
-    },
-  };
+    path: `/projects/${project.id}`,
+    image: project.image,
+    type: "article",
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

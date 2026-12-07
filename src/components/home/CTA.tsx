@@ -223,7 +223,7 @@ export function CTA() {
             </div>
 
             <div className="mt-4 mono-label text-muted-foreground flex items-center justify-between">
-              <span>© 2026 · Gayatri Samal</span>
+              <span>© 2026 · Alphacentauric</span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" /> avg ~4h
               </span>

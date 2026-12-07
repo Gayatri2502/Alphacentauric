@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Clock3, Globe2, ShieldCheck } from "lucide-react";
 
 import ContactWithGlobe from "@/components/ui/contact-with-globe";
 import { EnquiryForm } from "./EnquiryForm";
 import { MeetingBooking } from "./MeetingBooking";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Tell us about your project. We build AI agents, automation, SaaS products and business systems for clients worldwide, quoted in USD.",
-};
+  path: "/contact",
+});
 
 const promises = [
   { icon: Clock3, text: "Reply within one business day" },

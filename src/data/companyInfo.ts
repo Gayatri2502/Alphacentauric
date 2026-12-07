@@ -1,5 +1,8 @@
 export interface CompanyInfo {
+  /** Studio brand shown in the header, footer and metadata. */
   name: string;
+  /** Founder, credited where a person (not the business) is meant. */
+  founder: string;
   tagline: string;
   description: string;
   email: string;
@@ -15,7 +18,8 @@ export interface CompanyInfo {
 }
 
 export const companyInfo: CompanyInfo = {
-  name: "Gayatri Samal",
+  name: "Alphacentauric",
+  founder: "Gayatri Samal",
   tagline: "AI/ML Studio — AI Engineer & Researcher",
   description: "Welcome to my AI/ML studio — building intelligent systems that understand, reason, and create. Specializing in LLMs, RAG systems, and production ML infrastructure.",
   email: "alphacentauric.ai@gmail.com",

@@ -58,12 +58,12 @@ export function Navbar() {
         >
           {/* Logo */}
           <a href="/" className="flex items-center gap-3 shrink-0">
-            <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-display text-sm font-bold tracking-tight">GS</span>
+            <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-display text-sm font-bold tracking-tight">AC</span>
             <span className="hidden sm:flex flex-col leading-none">
-              <span className="font-display font-semibold text-sm tracking-tight">Gayatri Samal</span>
+              <span className="font-display font-semibold text-sm tracking-tight">Alphacentauric</span>
               <span className="mono-label text-[9px] opacity-60 -mt-0.5">AI/ML STUDIO</span>
             </span>
-            <span className="sm:hidden font-display font-semibold text-sm">GS</span>
+            <span className="sm:hidden font-display font-semibold text-sm">AC</span>
           </a>
 
           {/* Desktop nav */}
@@ -151,8 +151,8 @@ export function Navbar() {
               </div>
 
               <div className="border-t border-line px-6 py-5 mono-label text-muted-foreground flex justify-between">
-                <span>© 2026 Gayatri Samal</span>
-                <span>SF · Remote</span>
+                <span>© 2026 Alphacentauric</span>
+                <span>Mumbai · Remote</span>
               </div>
             </div>
           </motion.div>

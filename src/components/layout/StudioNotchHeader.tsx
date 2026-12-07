@@ -55,10 +55,10 @@ export function StudioNotchHeader({ children }: { children: React.ReactNode }) {
   const LogoSlot = (
     <a href="/" className="flex items-center gap-2 h-8">
       <span className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-zinc-50 dark:bg-zinc-300 dark:text-zinc-900 font-display font-bold text-xs tracking-tight">
-        GS
+        AC
       </span>
       <span className="hidden sm:inline-flex flex-col leading-none">
-        <span className="text-[13px] font-semibold tracking-tight text-zinc-50 dark:text-zinc-900">Gayatri Samal</span>
+        <span className="text-[13px] font-semibold tracking-tight text-zinc-50 dark:text-zinc-900">Alphacentauric</span>
       </span>
     </a>
   );

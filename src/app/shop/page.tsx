@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowDown, Code2, CreditCard, Download, Package, ShieldCheck, Wrench } from "lucide-react";
 
 import { Catalogue } from "@/components/store/Catalogue";
 import { LeadForm } from "@/components/store/LeadForm";
 import { products } from "@/data/products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shop — Templates, AI automations and business apps",
-  description:
-    "Website templates, AI automation workflows, CRM and ERP starter apps and client paperwork. Pay once in USD, download instantly, keep the source code.",
-};
+  description: "Website templates, AI automation workflows, CRM and ERP starter apps and client paperwork. Pay once in USD, download instantly, keep the source code.",
+  path: "/shop",
+});
 
 const valuePoints = [
   { icon: Code2, title: "Full source, not a subscription", body: "You get the code, setup guide and licence. Host it wherever you like." },
