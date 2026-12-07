@@ -8,7 +8,7 @@
  * Why a file and not a WordPress-style admin screen: this site has no
  * database-backed settings or admin login for the public pages, and a file
  * gives you version history and one-click undo for free. If you later change
- * offers every week, move this object into Supabase and add a form under /hq.
+ * offers every week, move this object into Supabase and edit it from an owner-only admin page.
  *
  * Dates are ISO 8601 in UTC, e.g. "2027-01-31T23:59:59Z".
  * Discount codes must also exist in Gumroad (Checkout → Discounts), with the
