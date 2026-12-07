@@ -27,7 +27,7 @@ export function WorkHero() {
 
   return (
     <section id="selected-designs" className="border-y border-white/10 bg-background text-foreground">
-      <h2 className="border-b border-white/10 py-5 text-center font-display text-[clamp(2.75rem,10vw,10rem)] font-black uppercase leading-none tracking-tight">
+      <h2 className="border-b border-white/10 py-5 text-center text-[clamp(2.5rem,8vw,7.5rem)] font-semibold uppercase leading-none tracking-[-0.04em]">
         Ebook Guides
       </h2>
       <div className="container-custom">
@@ -40,12 +40,12 @@ export function WorkHero() {
           className="py-8 lg:py-12"
         />
       </div>
-      <dialog ref={reader} aria-label={book?.title ?? "Ebook preview"} className="m-auto max-h-[90dvh] w-[min(94vw,52rem)] overflow-hidden rounded-xl bg-zinc-950 p-4 text-white backdrop:bg-black/80 sm:p-6">
+      <dialog ref={reader} aria-label={book?.title ?? "Ebook preview"} className="m-auto max-h-[90dvh] w-[min(94vw,52rem)] overflow-hidden rounded-xl border border-border bg-card p-4 text-foreground backdrop:bg-black/80 sm:p-6">
         <header className="mb-4 flex items-center justify-between gap-4">
           <h3 className="font-semibold">{book?.title}</h3>
           <div className="flex items-center gap-2">
             {book && productById(book.id) && <BuyButton product={productById(book.id)!} />}
-            <form method="dialog"><button className="rounded-lg border border-white/20 px-4 py-2">Close</button></form>
+            <form method="dialog"><button className="rounded-lg border border-border px-4 py-2 text-sm font-semibold hover:bg-white/5">Close</button></form>
           </div>
         </header>
         {book && (
@@ -54,9 +54,9 @@ export function WorkHero() {
               <img src={book.pages[page]} alt={`${book.title}, page ${page + 1}`} draggable={false} className="mx-auto h-auto w-full" />
             </div>
             <nav aria-label="Ebook pages" className="mt-4 flex items-center justify-between gap-2 text-sm">
-              <button type="button" disabled={page === 0} onClick={() => showPage(page - 1)} className="rounded-lg border border-white/20 px-3 py-2 disabled:opacity-40">Previous</button>
+              <button type="button" disabled={page === 0} onClick={() => showPage(page - 1)} className="rounded-lg border border-border px-3 py-2 hover:bg-white/5 disabled:opacity-40">Previous</button>
               <span aria-live="polite">{page + 1} / {book.pages.length}</span>
-              <button type="button" disabled={page === book.pages.length - 1} onClick={() => showPage(page + 1)} className="rounded-lg border border-white/20 px-3 py-2 disabled:opacity-40">Next</button>
+              <button type="button" disabled={page === book.pages.length - 1} onClick={() => showPage(page + 1)} className="rounded-lg border border-border px-3 py-2 hover:bg-white/5 disabled:opacity-40">Next</button>
             </nav>
           </>
         )}

@@ -82,8 +82,8 @@ const ebookProducts: Product[] = ebooks.map((book) => ({
   category: "ebook",
   tags: ["PDF", "Kit"],
   image: book.cover,
-  // Gumroad product URLs use the e-book id as the slug.
-  gumroadUrl: `https://centauric.gumroad.com/l/${book.id}`,
+  // Gumroad product URLs use the e-book id as the slug. Empty (= "Coming soon") until published.
+  gumroadUrl: storeConfig.ebooksOnSale ? `https://centauric.gumroad.com/l/${book.id}` : "",
 }));
 
 const realProducts: Product[] = [

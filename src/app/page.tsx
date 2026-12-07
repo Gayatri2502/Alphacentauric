@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Testimonial } from "@/components/ui/design-testimonial";
 import { FlipBookSection } from "@/components/home/FlipBookSection";
+import { WorkHero } from "@/components/home/WorkHero";
+import { storeConfig } from "@/config/store";
 import { VaultFlipSection } from "@/components/home/VaultFlipSection";
 
 export const metadata: Metadata = {
@@ -17,7 +19,8 @@ export default function HomePage() {
     <>
       <Hero />
       <Testimonial />
-      {/* E-book guides section (WorkHero) hidden for now; set storeConfig.showEbooks and re-add <WorkHero /> to bring it back. */}
+      {/* E-book guides: bold title + interactive folder with page previews. Toggle with storeConfig.showEbooks. */}
+      {storeConfig.showEbooks ? <WorkHero /> : null}
       <VaultFlipSection />
       <FlipBookSection />
     </>
