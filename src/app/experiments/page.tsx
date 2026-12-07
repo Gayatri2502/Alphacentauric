@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
 
 import ScrollingAnimation from "@/components/ui/scrolling-animation";
@@ -45,7 +46,11 @@ const verifiedDeployments: Record<string, LabDetails> = {
   },
 };
 
-export const metadata: Metadata = { title: "AI Experiments" };
+export const metadata: Metadata = pageMetadata({
+  title: "AI Experiments",
+  description: "Live AI lab demos from Alphacentauric Studio: multi-agent research, retrieval-augmented assistants, forecasting dashboards and more.",
+  path: "/experiments",
+});
 
 export default function ExperimentsPage() {
   const lab = repositories.filter((repo) => repo.lab && !excluded.has(repo.name));

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import CinematicScrol from "@/components/ui/scroll-triggered-video-hero";
 
@@ -10,7 +11,11 @@ const team: LensSlide[] = [
   { title: "Mimi", image: "/images/team/Mimi.png", alt: "White fox with blue eyes", kicker: "Alphacentauric AI agent" },
 ];
 
-export const metadata: Metadata = { title: "Why Us" };
+export const metadata: Metadata = pageMetadata({
+  title: "Why Us",
+  description: "Meet Alphacentauric Studio and the AI agents that help run it, and see how we build reliable AI and software for small businesses.",
+  path: "/about-new",
+});
 
 export default function AboutNewPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
@@ -16,9 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const product = productById((await params).id);
   if (!product) return {};
   return {
-    title: product.title,
-    description: product.summary,
-    robots: product.demo ? { index: false } : undefined,
+    ...pageMetadata({
+      title: product.title,
+      description: product.summary,
+      path: `/shop/${product.id}`,
+      image: product.image,
+    }),
+    ...(product.demo ? { robots: { index: false } } : {}),
   };
 }
 
