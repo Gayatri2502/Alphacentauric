@@ -105,7 +105,7 @@ export function VaultFlipSection() {
               </motion.div>
             </div>
             <div>
-              <p aria-live="polite" className="mb-3 min-h-10 text-sm font-semibold">{project.alt}</p>
+              <p aria-live="polite" className="mb-3 min-h-10 text-sm font-semibold">{project.alt}{project.concept && <span className="ml-2 rounded-full border border-white/20 px-2 py-0.5 align-middle font-mono text-[10px] font-normal uppercase tracking-wider text-zinc-400">Concept</span>}</p>
               <div className="grid grid-cols-3 gap-2" aria-label="Select a project" role="group">
                 {projects.map((item, index) => (
                   <button

@@ -10,7 +10,6 @@ export * from "./AboutSection";
 export * from "./AboutPreview";
 export * from "./CardsSliderSection";
 export * from "./CTA";
-export * from "./DigitalProductsSection";
 export * from "./FeaturedProjects";
 export * from "./ServicesSection";
 export * from "./SkillsPreview";

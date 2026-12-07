@@ -24,7 +24,7 @@ export const companyInfo: CompanyInfo = {
   description: "Welcome to my AI/ML studio — building intelligent systems that understand, reason, and create. Specializing in LLMs, RAG systems, and production ML infrastructure.",
   email: "alphacentauric.ai@gmail.com",
   social: {
-    github: "https://github.com/alphacentauric",
+    github: "https://github.com/Gayatri2502",
     linkedin: "https://linkedin.com/in/alphacentauric",
     twitter: "https://twitter.com/alphacentauric",
     whatsapp: "https://wa.me/918956784586",

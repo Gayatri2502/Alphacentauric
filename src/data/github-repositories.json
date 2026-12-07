@@ -9,10 +9,12 @@
     "private": true,
     "updated_at": "2026-12-03T06:00:00Z",
     "lab": false,
-    "screenshot": "/images/projects/rally-blacktop-booking.jpg"
+    "screenshot": "/images/projects/rally-blacktop-booking.jpg",
+    "title": "Rally Blacktop",
+    "labOnly": false
   },
   {
-    "description": null,
+    "description": "Concept site for a Japanese restaurant: sample menu, interactive sushi conveyor and a table reservation preview.",
     "fork": false,
     "homepage": "https://moonlight-cafe-reservations.vercel.app",
     "html_url": "https://github.com/Gayatri2502/MOONLIGHT-CAFE-RESERVATIONS",
@@ -21,10 +23,12 @@
     "private": false,
     "updated_at": "2026-11-19T17:59:26Z",
     "lab": false,
-    "screenshot": "/images/projects/moonlight.jpg"
+    "screenshot": "/images/projects/moonlight.jpg",
+    "title": "Moonlight Cafe",
+    "labOnly": false
   },
   {
-    "description": "Maison Halden Spring Summer 2026 dress collection and runway lookbook",
+    "description": "Concept fashion store with a runway lookbook and cart. A design demo: no real orders are taken.",
     "fork": false,
     "homepage": "https://maison-halden-store-web.vercel.app",
     "html_url": "https://github.com/Gayatri2502/MAISON-HALDEN-STORE-WEB",
@@ -33,22 +37,12 @@
     "private": false,
     "updated_at": "2026-11-19T17:59:13Z",
     "lab": false,
-    "screenshot": "/images/projects/maison.jpg"
+    "screenshot": "/images/projects/maison.jpg",
+    "title": "Maison Halden",
+    "labOnly": false
   },
   {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/telecom-churn-business-analytics-dashboard",
-    "language": "Python",
-    "name": "telecom-churn-business-analytics-dashboard",
-    "private": false,
-    "updated_at": "2026-11-18T19:55:21Z",
-    "lab": true,
-    "screenshot": "/images/projects/telecom-churn-dashboard.jpg"
-  },
-  {
-    "description": "Multi-Agent Research Assistant | LangGraph · AutoGen · LangChain · Ollama",
+    "description": "Research assistant where several AI agents plan, gather and summarise findings, running on local models through Ollama.",
     "fork": false,
     "homepage": "https://multi-agent-research-langgraph-autogen-langchain-ollama.vercel.app",
     "html_url": "https://github.com/Gayatri2502/multi-agent-research-assistant-langgraph-autogen-langchain-ollama",
@@ -57,70 +51,26 @@
     "private": false,
     "updated_at": "2026-11-18T18:48:47Z",
     "lab": true,
-    "screenshot": "/images/projects/research.jpg"
+    "screenshot": "/images/projects/research.jpg",
+    "title": "Multi-Agent Research Assistant",
+    "labOnly": false
   },
   {
-    "description": null,
+    "description": "Retrieval-augmented study assistant that answers questions from a textbook PDF and links back to the source page.",
     "fork": false,
-    "homepage": "https://ai-travel-assistant-lovat.vercel.app",
+    "homepage": "https://textbook-assistant-rag-langchain.vercel.app/",
     "html_url": "https://github.com/Gayatri2502/textbook-assistant-rag-langchain",
     "language": "JavaScript",
     "name": "textbook-assistant-rag-langchain",
     "private": false,
     "updated_at": "2026-11-18T09:54:23Z",
     "lab": true,
-    "screenshot": "/images/projects/textbook.jpg"
+    "screenshot": "/images/projects/textbook.jpg",
+    "title": "Textbook Assistant",
+    "labOnly": false
   },
   {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/time-series-forecasting-abi",
-    "language": null,
-    "name": "time-series-forecasting-abi",
-    "private": false,
-    "updated_at": "2026-11-10T21:38:04Z",
-    "lab": true,
-    "screenshot": null
-  },
-  {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/llm-evaluation-observability",
-    "language": null,
-    "name": "llm-evaluation-observability",
-    "private": false,
-    "updated_at": "2026-11-10T21:37:54Z",
-    "lab": true,
-    "screenshot": null
-  },
-  {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/f1-race-strategy-predictor",
-    "language": null,
-    "name": "f1-race-strategy-predictor",
-    "private": false,
-    "updated_at": "2026-11-10T21:37:53Z",
-    "lab": true,
-    "screenshot": null
-  },
-  {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/latent-diffusion-imbalanced-classification",
-    "language": null,
-    "name": "latent-diffusion-imbalanced-classification",
-    "private": false,
-    "updated_at": "2026-11-10T21:35:41Z",
-    "lab": true,
-    "screenshot": null
-  },
-  {
-    "description": "Local Stable Diffusion workspace with prompt controls, a generation queue and a saved image gallery.",
+    "description": "Local Stable Diffusion workspace with prompt controls, a generation queue and a saved image gallery. Runs on your own GPU, so there is no online demo.",
     "fork": false,
     "homepage": null,
     "html_url": "https://github.com/Gayatri2502/ai-image-generator",
@@ -128,20 +78,24 @@
     "name": "ai-image-generator",
     "private": false,
     "updated_at": "2026-11-10T21:35:26Z",
-    "lab": true,
-    "screenshot": "/images/projects/image-studio.jpg"
+    "lab": false,
+    "screenshot": "/images/projects/image-studio.jpg",
+    "title": "AI Image Generator",
+    "labOnly": false
   },
   {
-    "description": null,
+    "description": "Concept forecasting and operations dashboard for a 1 MW solar plant, built on generated sample data.",
     "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/alphacentauric-business-intelligence-time-series",
+    "homepage": "https://alphacentauric-bi.vercel.app/",
+    "html_url": "https://github.com/Gayatri2502/solariq-intelligence-using-time-series-forecasting-models",
     "language": "Python",
-    "name": "alphacentauric-business-intelligence-time-series",
+    "name": "solariq-intelligence-using-time-series-forecasting-models",
     "private": false,
     "updated_at": "2026-11-05T12:44:51Z",
     "lab": true,
-    "screenshot": "/images/projects/alphacentauric-bi-dashboard.jpg"
+    "screenshot": "/images/projects/alphacentauric-bi-dashboard.jpg",
+    "title": "SolarIQ",
+    "labOnly": false
   },
   {
     "description": "Solar distributor workspace for enquiries, quotations, approvals and orders.",
@@ -153,10 +107,12 @@
     "private": false,
     "updated_at": "2026-11-05T12:44:33Z",
     "lab": false,
-    "screenshot": "/images/projects/solar-sales.jpg"
+    "screenshot": "/images/projects/solar-sales.jpg",
+    "title": "Solar Sales Desk",
+    "labOnly": false
   },
   {
-    "description": "PhysioFlow Clinic ERP",
+    "description": "Clinic ERP for a physiotherapy practice.",
     "fork": false,
     "homepage": "",
     "html_url": "https://github.com/Gayatri2502/physioflow-clinic",
@@ -165,7 +121,9 @@
     "private": false,
     "updated_at": "2026-11-05T12:42:31Z",
     "lab": false,
-    "screenshot": "/images/projects/physioflow-dashboard.jpg"
+    "screenshot": "/images/projects/physioflow-dashboard.jpg",
+    "title": "PhysioFlow Clinic",
+    "labOnly": false
   },
   {
     "description": "Import-export trading dashboard, Google Sheets sync, private Supabase backend and scheduled public-business research",
@@ -177,34 +135,12 @@
     "private": false,
     "updated_at": "2026-11-04T19:00:09Z",
     "lab": false,
-    "screenshot": "/images/projects/global-trade-dashboard.jpg"
+    "screenshot": "/images/projects/global-trade-dashboard.jpg",
+    "title": "Global Trade Intelligence",
+    "labOnly": false
   },
   {
-    "description": "Madhav Offset Printers website with interactive packaging showcases and product catalogues.",
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/Madhav",
-    "language": "TypeScript",
-    "name": "Madhav",
-    "private": false,
-    "updated_at": "2026-10-25T14:20:45Z",
-    "lab": false,
-    "screenshot": "/images/projects/madhav.jpg"
-  },
-  {
-    "description": "Drinkarto consumer knowledge, official state price references and beverage distribution ERP",
-    "fork": false,
-    "homepage": "https://drinkarto.vercel.app",
-    "html_url": "https://github.com/Gayatri2502/drinkarto-final",
-    "language": "TypeScript",
-    "name": "drinkarto-final",
-    "private": false,
-    "updated_at": "2026-10-24T06:17:01Z",
-    "lab": false,
-    "screenshot": "/images/projects/drinkarto-dashboard.jpg"
-  },
-  {
-    "description": null,
+    "description": "AI workspace that turns a conversation and uploaded documents into business project and CMA reports.",
     "fork": false,
     "homepage": "https://folio-finance-red.vercel.app",
     "html_url": "https://github.com/Gayatri2502/AI-PRD",
@@ -213,19 +149,9 @@
     "private": false,
     "updated_at": "2026-10-12T05:51:44Z",
     "lab": false,
-    "screenshot": "/images/projects/folio-finance-dashboard.jpg"
-  },
-  {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/lead-agent",
-    "language": "Python",
-    "name": "lead-agent",
-    "private": false,
-    "updated_at": "2026-10-04T18:18:27Z",
-    "lab": false,
-    "screenshot": "/images/projects/lead-agent-dashboard.jpg"
+    "screenshot": "/images/projects/folio-finance-dashboard.jpg",
+    "title": "Folio Finance",
+    "labOnly": false
   },
   {
     "description": "Interactive Streamlit modules for learning statistics through business examples.",
@@ -237,30 +163,22 @@
     "private": false,
     "updated_at": "2026-08-19T18:44:38Z",
     "lab": false,
-    "screenshot": "/images/projects/statistics.jpg"
+    "screenshot": "/images/projects/statistics.jpg",
+    "title": "Statistics Playground",
+    "labOnly": false
   },
   {
-    "description": null,
+    "description": "Interactive pit-stop strategy demo with race replays. Uses illustrative demo data.",
     "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/solarsat-ai",
-    "language": "HTML",
-    "name": "solarsat-ai",
-    "private": false,
-    "updated_at": "2026-08-19T18:34:25Z",
-    "lab": false,
-    "screenshot": "/images/projects/solarsat.jpg"
-  },
-  {
-    "description": null,
-    "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/freelancer-tracker",
-    "language": "JavaScript",
-    "name": "freelancer-tracker",
-    "private": false,
-    "updated_at": "2026-08-19T13:41:55Z",
-    "lab": false,
-    "screenshot": "/images/projects/freelancer.jpg"
+    "homepage": "https://f1-strategycast.vercel.app/",
+    "html_url": "",
+    "language": "TypeScript",
+    "name": "f1-strategycast",
+    "private": true,
+    "updated_at": "2026-11-10T21:37:53Z",
+    "lab": true,
+    "labOnly": true,
+    "screenshot": "/images/lab/f1-strategycast.jpg",
+    "title": "F1 StrategyCast"
   }
 ]

@@ -5,12 +5,6 @@ import { ArrowUpRight, FlaskConical } from "lucide-react";
 import ScrollingAnimation from "@/components/ui/scrolling-animation";
 import repositories from "@/data/github-repositories.json";
 
-const excluded = new Set([
-  "time-series-forecasting-abi",
-  "llm-evaluation-observability",
-  "latent-diffusion-imbalanced-classification",
-]);
-
 type LabDetails = {
   title: string;
   screenshot: string;
@@ -30,19 +24,19 @@ const verifiedDeployments: Record<string, LabDetails> = {
     title: "Textbook Assistant",
     screenshot: "/images/lab/textbook.jpg",
     liveUrl: "https://textbook-assistant-rag-langchain.vercel.app/",
+    description: "Study workspace: ask questions about a textbook PDF and trace each answer back to its page. Built with retrieval-augmented generation (RAG) and LangChain.",
   },
-  "f1-race-strategy-predictor": {
+  "f1-strategycast": {
     title: "F1 StrategyCast",
     screenshot: "/images/lab/f1-strategycast.jpg",
     liveUrl: "https://f1-strategycast.vercel.app/",
-    repositoryUrl: "https://github.com/Gayatri2502/f1-strategycast",
     description: "Explore race replays and compare pit-stop strategies in an interactive demo with illustrative data.",
   },
-  "alphacentauric-business-intelligence-time-series": {
+  "solariq-intelligence-using-time-series-forecasting-models": {
     title: "SolarIQ",
     screenshot: "/images/lab/solariq.jpg",
     liveUrl: "https://alphacentauric-bi.vercel.app/",
-    description: "Explore solar generation, inverter performance, grid exchange, and time-series forecasts.",
+    description: "Concept dashboard with sample data: explore solar generation, inverter performance, grid exchange and time-series forecasts.",
   },
 };
 
@@ -53,11 +47,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ExperimentsPage() {
-  const lab = repositories.filter((repo) => repo.lab && !excluded.has(repo.name));
+  // The Lab shows live, working demos only. Repos without a verified deployment stay on /projects.
+  const lab = repositories.filter((repo) => repo.lab && verifiedDeployments[repo.name]);
 
   return (
     <div className="min-h-screen">
-      <ScrollingAnimation title="AI LAB" subtitle="ML Experiments • 2024—2026" />
+      <ScrollingAnimation title="AI LAB" subtitle="Live AI demos • 2026" />
       <section className="container-custom py-12 md:py-20">
         <h2 className="mb-8 text-3xl font-bold tracking-tight">Lab projects</h2>
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -65,7 +60,7 @@ export default function ExperimentsPage() {
             const details = verifiedDeployments[repo.name];
             const title = details?.title ?? repo.name.replace(/[-_]+/g, " ");
             const screenshot = details?.screenshot ?? repo.screenshot;
-            const description = details?.description || repo.description || "Explore the project repository for details and documentation.";
+            const description = details?.description || repo.description || "";
 
             return (
               <article key={repo.name} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-card">
@@ -81,9 +76,11 @@ export default function ExperimentsPage() {
                   <h3 className="mt-3 text-xl font-semibold">{title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-zinc-400">{description}</p>
                   <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 pt-6 text-xs font-semibold uppercase tracking-widest">
-                    <a href={details?.repositoryUrl ?? repo.html_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white">
-                      View on GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </a>
+                    {!repo.private && repo.html_url && (
+                      <a href={details?.repositoryUrl ?? repo.html_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white">
+                        View on GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
+                      </a>
+                    )}
                     {details && (
                       <a href={details.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white">
                         Live site <ArrowUpRight aria-hidden="true" className="size-4" />
