@@ -15,6 +15,16 @@ const contentSecurityPolicy = [
   "form-action 'self' mailto:",
 ].join("; ");
 
+// The private studio path (see src/proxy.ts) serves a different app with its
+// own security headers, so the website's headers must not be added there.
+// Read from the environment so the path is not written in this public repo.
+const studioPath = (process.env.STUDIO_GATEWAY_PATH ?? "").trim().replace(/^\/+|\/+$/g, "");
+const studioPathOk = /^[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*$/.test(studioPath);
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const sitePaths = studioPathOk
+  ? `/:path((?!${escapeRegex(studioPath)}(?:/|$)).*)`
+  : "/:path*";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -28,7 +38,7 @@ const nextConfig = {
   },
   async headers() {
     return [{
-      source: "/:path*",
+      source: sitePaths,
       headers: [
         { key: "Content-Security-Policy", value: contentSecurityPolicy },
         { key: "X-Content-Type-Options", value: "nosniff" },
