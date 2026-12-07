@@ -69,11 +69,11 @@ export const projects: Project[] = [
   {
     id: "solariq",
     title: "SolarIQ",
-    description: "Forecasting and operations dashboard for a solar plant: generation, inverter health, grid exchange and revenue.",
+    description: "Concept forecasting and operations dashboard for a solar plant: generation, inverter health, grid exchange and revenue.",
     longDescription:
-      "SolarIQ turns generation forecasts, inverter telemetry, grid flows and tariff assumptions into day-to-day decisions for a 1 MW solar plant profile. It compares several forecasting models on a held-out period and flags inverter anomalies, using a 228,096-row telemetry workbook covering generation, demand, inverters, weather, grid, tariff and battery data.",
+      "SolarIQ turns generation forecasts, inverter telemetry, grid flows and tariff assumptions into day-to-day decisions for a 1 MW solar plant profile. It is a concept project: the plant and its data are generated sample data, not a client's plant. It compares several forecasting models on a held-out period and flags inverter anomalies, using a 228,096-row telemetry workbook covering generation, demand, inverters, weather, grid, tariff and battery data.",
     image: "/images/lab/solariq.jpg",
-    tags: ["Time Series", "Forecasting", "Dashboard"],
+    tags: ["Concept", "Time Series", "Forecasting"],
     category: "ai",
     featured: true,
     githubUrl: "https://github.com/Gayatri2502/solariq-intelligence-using-time-series-forecasting-models",

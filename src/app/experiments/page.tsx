@@ -36,7 +36,7 @@ const verifiedDeployments: Record<string, LabDetails> = {
     title: "SolarIQ",
     screenshot: "/images/lab/solariq.jpg",
     liveUrl: "https://alphacentauric-bi.vercel.app/",
-    description: "Explore solar generation, inverter performance, grid exchange, and time-series forecasts.",
+    description: "Concept dashboard with sample data: explore solar generation, inverter performance, grid exchange and time-series forecasts.",
   },
 };
 

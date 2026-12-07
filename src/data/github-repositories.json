@@ -84,7 +84,7 @@
     "labOnly": false
   },
   {
-    "description": "Forecasting and operations dashboard for a 1 MW solar plant: generation, inverter health, grid exchange and revenue.",
+    "description": "Concept forecasting and operations dashboard for a 1 MW solar plant, built on generated sample data.",
     "fork": false,
     "homepage": "https://alphacentauric-bi.vercel.app/",
     "html_url": "https://github.com/Gayatri2502/solariq-intelligence-using-time-series-forecasting-models",
