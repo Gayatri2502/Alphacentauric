@@ -228,16 +228,16 @@
     "screenshot": "/images/projects/lead-agent-dashboard.jpg"
   },
   {
-    "description": "Interactive Streamlit modules for learning statistics through business examples.",
+    "description": "StatLab: learn statistics through business questions with interactive, editable experiments in the browser.",
     "fork": false,
-    "homepage": null,
-    "html_url": "https://github.com/Gayatri2502/statistics-playground",
+    "homepage": "https://statistics-playground.vercel.app",
+    "html_url": "https://github.com/Gayatri2502/statlab-statistics-playground",
     "language": "Python",
-    "name": "statistics-playground",
+    "name": "statlab-statistics-playground",
     "private": false,
     "updated_at": "2026-08-19T18:44:38Z",
-    "lab": false,
-    "screenshot": "/images/projects/statistics.jpg"
+    "lab": true,
+    "screenshot": "/images/lab/statlab.jpg"
   },
   {
     "description": null,
