@@ -39,11 +39,6 @@ export function ProductCard({ product }: { product: Product }) {
             <Icon aria-hidden="true" className="size-12 text-primary" />
           </div>
         )}
-        {product.demo ? (
-          <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-foreground/90 backdrop-blur">
-            Preview
-          </span>
-        ) : null}
       </Link>
 
       <div className="flex flex-1 flex-col px-1 pt-4">

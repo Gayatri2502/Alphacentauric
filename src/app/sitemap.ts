@@ -16,7 +16,7 @@ const publicPages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const productPages = products.filter((p) => !p.demo).map((p) => `/shop/${p.id}`);
+  const productPages = products.map((p) => `/shop/${p.id}`);
   const projectPages = projects.map((p) => `/projects/${p.id}`);
   return [...publicPages, ...projectPages, ...productPages].map((path) => ({
     url: new URL(path, SITE_URL).href,

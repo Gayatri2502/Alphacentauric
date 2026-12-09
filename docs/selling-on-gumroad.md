@@ -32,7 +32,7 @@ Checked against official sources on 6 Dec 2026.
 
 1. **Create the Gumroad account** at gumroad.com, then Settings → Payments:
    add your Indian bank account and complete identity verification.
-2. **Create 9 products** (Products → New product → Digital product). Copy is below.
+2. **Create 10 products** (Products → New product → Digital product). Copy is below.
    Upload the file, set the price in USD, publish.
 3. **Paste each product URL** (e.g. `https://alphacentauric.gumroad.com/l/xyz`)
    into `gumroadUrl` in `src/data/products.ts` (or send them to Claude).
@@ -59,11 +59,18 @@ Checked against official sources on 6 Dec 2026.
 | 7 | All 6 AI Guides Bundle | $9 (my suggestion, change freely) | ZIP of the 6 PDFs |
 | 8 | Freelance. Tracker — Source Code Template | $79 | `freelance-tracker-template-<sha>.zip` from Studio-House `scripts/package_template.py` |
 | 9 | International Client Paperwork Pack (USD) | $39 | `International-Client-Paperwork-Pack-USD.zip` from Studio-House `paperwork-usd/build.py` |
+| 10 | MediCore — Hospital ERP UI Template | $69 | `MediCore-Hospital-ERP-v1.0.0.zip` (`git archive` of the private Healthcare-ERP repo, without `docs/screenshots/qa`). Gumroad URL slug: `medicore-hospital-erp` |
 
 Descriptions: reuse the `summary` and `includes` lines from `src/data/products.ts`.
 For the tracker, paste the "Known limits" section of its setup guide into the
 description so buyers know what they get (single owner, Firebase Blaze needed
 for email automation).
+
+For MediCore, paste the listing copy in `docs/gumroad-medicore.md`. Its product
+page on this site (spec strip, video, screenshots, sections) is driven by the
+`details` field of the product in `src/data/products.ts`; media lives in
+`public/videos/shop/` and `public/images/shop/medicore/` (the site's security
+policy only allows media from our own domain).
 
 Refund policy suggestion: 14 days for e-books and the paperwork pack;
 template refunds only if it can't be set up following the guide.
