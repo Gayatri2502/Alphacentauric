@@ -52,7 +52,7 @@ const faqs = [
 ];
 
 export default function ShopPage() {
-  const realCount = products.filter((p) => !p.demo).length;
+  const realCount = products.length;
 
   return (
     <div className="pb-24">

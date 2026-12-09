@@ -4,7 +4,6 @@ All shop switches live in `src/config/store.ts`. Edit a value, commit to `main`,
 
 | Feature | Setting | Default |
 | --- | --- | --- |
-| Demo products | `showDemoProducts` (entries in `src/data/demo-products.ts`) | on, labelled "Preview", not buyable |
 | Offer banner | `banner` + shared `offer` (code, %, start/end dates) | off until the code exists in Gumroad (`LAUNCH20`, ends 31 Jan 2027) |
 | Floating cart | `floatingCart` (position, total, mini cart, animation, mobile) | on, bottom right |
 | Exit-intent popup | `exitIntent` (%, code, sensitivity, frequency, A/B variants, email capture) | off until the code exists in Gumroad (`STAY10`), desktop only |

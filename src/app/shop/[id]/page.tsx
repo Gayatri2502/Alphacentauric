@@ -7,6 +7,7 @@ import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
 import { AddToCartButton, BuyNowButton } from "@/components/store/CartButtons";
 import { LiquidImage } from "@/components/store/LiquidImage";
 import { ProductCard, categoryLabel } from "@/components/store/ProductCard";
+import { ProductShowcase } from "@/components/store/ProductShowcase";
 import { formatUsd, productById, products } from "@/data/products";
 
 export function generateStaticParams() {
@@ -23,13 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       path: `/shop/${product.id}`,
       image: product.image,
     }),
-    ...(product.demo ? { robots: { index: false } } : {}),
   };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const product = productById((await params).id);
   if (!product) notFound();
+  if (product.details) return <ProductShowcase product={product} details={product.details} />;
 
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3);
 
@@ -56,11 +57,6 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <div>
           <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{categoryLabel(product.category)}</p>
           <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight">{product.title}</h1>
-          {product.demo ? (
-            <p className="mt-3 rounded-md border border-border bg-white/[0.03] px-3 py-2 text-xs text-muted-foreground">
-              Preview listing: this product is in development and not for sale yet.
-            </p>
-          ) : null}
           <p className="mt-3 text-[15px] leading-7 text-foreground/80">{product.description ?? product.summary}</p>
 
           <p className="mt-6 text-2xl font-semibold">

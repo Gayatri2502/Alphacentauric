@@ -18,7 +18,7 @@ export function AddToCartButton({ product, compact, className }: { product: Prod
         aria-disabled="true"
         className={cn("inline-flex items-center justify-center whitespace-nowrap rounded-md border border-border px-3 py-2 text-xs font-medium text-muted-foreground", className)}
       >
-        {product.demo ? (compact ? "Preview" : "Preview only") : "Coming soon"}
+        Coming soon
       </span>
     );
   }

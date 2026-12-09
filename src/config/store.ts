@@ -18,9 +18,6 @@
 export type CornerPosition = "bottom-right" | "bottom-left";
 
 export const storeConfig = {
-  /** Show the demo products from src/data/demo-products.ts. Set false (or delete that file's entries) once real ones exist. */
-  showDemoProducts: true,
-
   /** Show the e-books (home page section + shop). */
   showEbooks: true,
 
