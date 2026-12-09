@@ -38,6 +38,12 @@ const verifiedDeployments: Record<string, LabDetails> = {
     repositoryUrl: "https://github.com/Gayatri2502/f1-strategycast",
     description: "Explore race replays and compare pit-stop strategies in an interactive demo with illustrative data.",
   },
+  "statlab-statistics-playground": {
+    title: "StatLab",
+    screenshot: "/images/lab/statlab.jpg",
+    liveUrl: "https://statistics-playground.vercel.app/",
+    description: "Learn statistics through business questions: descriptive stats, probability, distributions, correlation and the Central Limit Theorem, with editable data and a quiz.",
+  },
   "alphacentauric-business-intelligence-time-series": {
     title: "SolarIQ",
     screenshot: "/images/lab/solariq.jpg",
