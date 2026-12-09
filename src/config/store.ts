@@ -19,7 +19,14 @@ export type CornerPosition = "bottom-right" | "bottom-left";
 
 export const storeConfig = {
   /** Show the e-books (home page section + shop). */
-  showEbooks: true,
+  showEbooks: false,
+
+  /**
+   * Only these product ids appear in the shop (catalogue, product pages, sitemap).
+   * Empty list = show every product. Other products keep their data and come back
+   * when their id is added here.
+   */
+  listedProductIds: ["medicore-hospital-erp"] as string[],
 
   /** Set true once the e-books are published on Gumroad; until then their buttons say "Coming soon". */
   ebooksOnSale: false,

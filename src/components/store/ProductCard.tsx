@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BookOpen, ChevronRight, FileText, LayoutDashboard, Workflow } from "lucide-react";
 
 import { AddToCartButton } from "@/components/store/CartButtons";
+import { CardVideo } from "@/components/store/CardVideo";
 import { LiquidImage } from "@/components/store/LiquidImage";
 import { STORE_CATEGORIES, formatUsd, type Product, type StoreCategory } from "@/data/products";
 
@@ -27,7 +28,9 @@ export function ProductCard({ product }: { product: Product }) {
         aria-label={`${product.title} details`}
         className="relative block overflow-hidden rounded-xl border border-border transition-colors group-hover:border-white/20"
       >
-        {product.image ? (
+        {product.cardVideo && product.image ? (
+          <CardVideo src={product.cardVideo} poster={product.image} />
+        ) : product.image ? (
           <LiquidImage
             src={product.image}
             alt=""

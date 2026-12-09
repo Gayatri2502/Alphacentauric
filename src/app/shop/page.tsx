@@ -8,7 +8,7 @@ import { products } from "@/data/products";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shop — Templates, AI automations and business apps",
-  description: "Website templates, AI automation workflows, CRM and ERP starter apps, AI e-books and client paperwork. Pay once in USD, download instantly, keep the source code.",
+  description: "Production-ready admin and ERP templates, starting with MediCore, a React + TypeScript hospital ERP. Pay once in USD, download instantly, keep the source code.",
   path: "/shop",
 });
 
@@ -27,7 +27,7 @@ const steps = [
 const faqs = [
   {
     q: "What exactly do I download?",
-    a: "Each product page lists its files. Templates and apps include the full source code and a setup guide; automations include the workflow files; e-books include a step-by-step PDF manual and a working kit.",
+    a: "Each product page lists its files. Templates include the full source code, a README with setup steps and a licence file.",
   },
   {
     q: "Can I use it for client work?",
@@ -64,7 +64,7 @@ export default function ShopPage() {
             <span className="block text-muted-foreground">Complete source code.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[16px] leading-7 text-foreground/80">
-            Website templates, AI automations, CRM and ERP starter apps, plus practical AI guides. Pick one, launch this week and own it outright.
+            Production-ready admin and ERP templates with full source code. Pick one, launch this week and own it outright.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-2">
             <a href="#catalogue" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">

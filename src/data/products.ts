@@ -37,6 +37,8 @@ export interface Product {
   /** Price in whole USD. Gumroad is the source of truth; keep these in sync. */
   priceUsd: number;
   image?: string;
+  /** Short muted looping clip shown on the catalogue card instead of the image (the image shows on hover). */
+  cardVideo?: string;
   /** Public Gumroad product URL. Empty until the product exists on Gumroad. */
   gumroadUrl: string;
   category: StoreCategory;
@@ -133,6 +135,7 @@ const medicore: Product = {
   ],
   priceUsd: 69,
   image: "/images/shop/medicore/cover.jpg",
+  cardVideo: "/videos/shop/medicore-card.mp4",
   gumroadUrl: "https://centauric.gumroad.com/l/medicore-hospital-erp",
   category: "crm-erp",
   tags: ["React 18", "TypeScript", "Tailwind", "Light & Dark"],
@@ -323,10 +326,12 @@ const realProducts: Product[] = [
   },
 ];
 
-/** Every product the site knows about, in catalogue order. */
-export const products: Product[] = [
-  ...realProducts.filter((p) => storeConfig.showEbooks || p.category !== "ebook"),
-];
+/** Products shown on the site, in catalogue order (see storeConfig.listedProductIds and showEbooks). */
+export const products: Product[] = realProducts.filter(
+  (p) =>
+    (storeConfig.showEbooks || p.category !== "ebook") &&
+    (storeConfig.listedProductIds.length === 0 || storeConfig.listedProductIds.includes(p.id)),
+);
 
 export function productById(id: string): Product | undefined {
   return products.find((product) => product.id === id);
